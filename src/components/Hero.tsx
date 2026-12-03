@@ -1,4 +1,5 @@
 import type { LiveStatusState } from "../hooks/useLiveStatus";
+import { track } from "../analytics/track";
 import type { TrackerData } from "../types/events";
 import { getCountdown } from "../utils/countdown";
 import { eventTypeLabel, FORMAT_LABEL, LOCAL_REGIONS } from "../utils/labels";
@@ -63,7 +64,7 @@ function StatusCard({ now, data, live }: { now: number; data: TrackerData; live:
       {s?.incident && (
         <p className="stat-card__fine">
           Incident:{" "}
-          <a href={s.incident.url ?? EPIC_STATUS_PAGE} target="_blank" rel="noopener noreferrer">
+          <a href={s.incident.url ?? EPIC_STATUS_PAGE} target="_blank" rel="noopener noreferrer" onClick={() => track("outbound", { kind: "epic_status" })}>
             {s.incident.name}
           </a>
         </p>
@@ -77,7 +78,7 @@ function StatusCard({ now, data, live }: { now: number; data: TrackerData; live:
         {s ? (
           <>
             Live from{" "}
-            <a href={EPIC_STATUS_PAGE} target="_blank" rel="noopener noreferrer">
+            <a href={EPIC_STATUS_PAGE} target="_blank" rel="noopener noreferrer" onClick={() => track("outbound", { kind: "epic_status" })}>
               Epic status
             </a>{" "}
             · {formatSASTTime(s.checkedAt)}

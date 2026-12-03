@@ -3,3 +3,6 @@ dist/
 *.log
 .env.local
 .env.*.local
+
+# Local-only admin dashboard (never committed or deployed)
+admin/

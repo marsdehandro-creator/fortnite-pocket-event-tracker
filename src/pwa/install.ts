@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from "react";
+import { track } from "../analytics/track";
 import { isIOS, isStandalone } from "./platform";
 
 /**
@@ -61,6 +62,7 @@ function recompute(deferred: BeforeInstallPromptEvent | null = state.deferred) {
   const standalone = isStandalone();
   if (standalone) writeFlag(true); // opened from the device: remember it (shared storage on Android/desktop)
   const mode = decideInstallMode({ standalone, hasPrompt: !!deferred, ios: isIOS(), installedFlag: readFlag() });
+  if (mode && mode !== state.mode) track("install_shown", { mode });
   if (mode !== state.mode || deferred !== state.deferred) {
     state = { mode, deferred };
     listeners.forEach((l) => l());
@@ -86,8 +88,10 @@ export async function promptInstall(): Promise<boolean> {
   const e = state.deferred;
   if (!e) return false;
   recompute(null); // a prompt event can only be used once
+  track("install_click", { mode: "prompt" });
   await e.prompt();
   const { outcome } = await e.userChoice;
+  track("install_outcome", { outcome });
   if (outcome === "accepted") writeFlag(true);
   recompute(null);
   return outcome === "accepted";
@@ -95,6 +99,7 @@ export async function promptInstall(): Promise<boolean> {
 
 /** iOS: the visitor says they've added it to the Home Screen. */
 export function markInstalled() {
+  track("install_outcome", { outcome: "ios_added" });
   writeFlag(true);
   recompute(null);
 }

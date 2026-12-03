@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { track } from "../analytics/track";
 import type { TeamFormat } from "../types/events";
 import type { MapChange, POIRanking, Season } from "../types/intel";
 import { usePersistentState } from "../hooks/usePersistentState";
@@ -183,7 +184,10 @@ export function LandingPanel({ pois, mapChanges, seasons, now, focus }: LandingP
     >
       <div className="segmented segmented--panel" role="group" aria-label="Sort and filter landing spots">
         {SORT_CHIPS.map((c) => (
-          <button key={c.value} type="button" className="segmented__option" aria-pressed={sort === c.value} onClick={() => setSort(c.value)}>
+          <button key={c.value} type="button" className="segmented__option" aria-pressed={sort === c.value} onClick={() => {
+              track("landing_sort", { sort: c.value });
+              setSort(c.value);
+            }}>
             {c.label}
           </button>
         ))}
@@ -209,7 +213,10 @@ export function LandingPanel({ pois, mapChanges, seasons, now, focus }: LandingP
               ranked={r}
               change={latestChangeFor(r.poi.id, mapChanges, now)}
               open={openId === r.poi.id}
-              onToggle={() => setOpenId((cur) => (cur === r.poi.id ? null : r.poi.id))}
+              onToggle={() => {
+                if (openId !== r.poi.id) track("panel_open", { panel: "landing" });
+                setOpenId((cur) => (cur === r.poi.id ? null : r.poi.id));
+              }}
             />
           ))}
         </div>
@@ -221,7 +228,15 @@ export function LandingPanel({ pois, mapChanges, seasons, now, focus }: LandingP
 
       {(ranked.length > visible.length || expanded) && (
         <div className="panel-foot">
-          <button type="button" className="text-button" aria-expanded={expanded} onClick={() => setExpanded((v) => !v)}>
+          <button
+            type="button"
+            className="text-button"
+            aria-expanded={expanded}
+            onClick={() => {
+              if (!expanded) track("view_all", { panel: "landing" });
+              setExpanded((v) => !v);
+            }}
+          >
             {expanded ? "Show top 3 only" : `View all ${ranked.length} landing spots`}
           </button>
         </div>

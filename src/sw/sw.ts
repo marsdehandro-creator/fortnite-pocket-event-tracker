@@ -49,9 +49,9 @@ const sw = self as unknown as SwScope;
 
 /** Set by the build (vite.config.ts): false on the dev server so local testing never hits a cache. */
 declare const __SW_CACHE__: boolean;
-const CACHE = "pocket-tracker-v1";
+const CACHE = "pocket-tracker-v2";
 const MAX_ASSETS = 60;
-const SHELL = ["./", "manifest.webmanifest", "favicon.svg", "icon-192.png", "icon-512.png"];
+const SHELL = ["./", "live-events/", "manifest.webmanifest", "favicon.svg", "icon-192.png", "icon-512.png"];
 
 const scopeUrl = (path: string) => new URL(path, sw.registration.scope).href;
 
@@ -102,14 +102,22 @@ async function trimAssets(cache: Cache) {
   for (const old of assets.slice(0, Math.max(0, assets.length - MAX_ASSETS))) await cache.delete(old);
 }
 
+/** Each page is cached under its own address (without ?query or #hash), so pages never overwrite each other. */
+const pageKey = (url: string) => {
+  const u = new URL(url);
+  u.search = "";
+  u.hash = "";
+  return u.href;
+};
+
 async function networkFirst(request: Request, isPage: boolean): Promise<Response> {
   const cache = await caches.open(CACHE);
   try {
     const res = await fetch(request);
-    if (res.ok && res.type === "basic") await cache.put(isPage ? scopeUrl("./") : request, res.clone());
+    if (res.ok && res.type === "basic") await cache.put(isPage ? pageKey(request.url) : request, res.clone());
     return res;
   } catch (err) {
-    const hit = (await cache.match(request, { ignoreSearch: isPage })) ?? (isPage ? await cache.match(scopeUrl("./")) : undefined);
+    const hit = (await cache.match(isPage ? pageKey(request.url) : request)) ?? (isPage ? await cache.match(scopeUrl("./")) : undefined);
     if (hit) return hit;
     throw err;
   }

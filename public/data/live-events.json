@@ -1,0 +1,514 @@
+{
+  "updatedAt": "2026-12-03T23:45:00+02:00",
+  "currentEra": "Chapter 7 · Treasure Hunters",
+  "events": [
+    {
+      "id": "out-of-time",
+      "name": "Out of Time",
+      "kind": "chapter-finale",
+      "status": "confirmed",
+      "doorsOpenAt": "2026-12-05T20:20:00+02:00",
+      "startsAt": "2026-12-05T21:00:00+02:00",
+      "summary": "The Chapter 7 finale: a one-time, in-game story event that closes Chapter 7 and opens Fortnite Infinite. The show is expected to reveal who is behind Captain X's mask. It runs in its own Out of Time playlist, and all other By Epic playlists go offline until it wraps. Epic hasn't said how long it lasts.",
+      "closes": "Chapter 7",
+      "opens": "Fortnite Infinite · Season 1",
+      "replay": false,
+      "rewards": [
+        {
+          "name": "A random Solid Gold Captain outfit you don't own yet",
+          "how": "Attend: be in the Out of Time playlist before the 21:00 SAST start. The five possible outfits are Solid Gold Miku, Kasane Teto, A$AP Rocky, Lil Uzi Vert and Captain X.",
+          "status": "confirmed"
+        },
+        {
+          "name": "Out of Time loading screen",
+          "how": "Attend the event.",
+          "status": "confirmed"
+        },
+        {
+          "name": "Golden Community 'Brella, Gold Streak Wrap and Hope's Rucksack back bling",
+          "how": "Log in to Fortnite during Golden Community Day. No match or quest needed.",
+          "from": "2026-12-05T16:00:00+02:00",
+          "to": "2026-12-05T22:00:00+02:00",
+          "status": "confirmed"
+        },
+        {
+          "name": "Solid Gold Jonesy (Twitch Drop)",
+          "how": "Watch any Fortnite stream on Twitch with your Epic and Twitch accounts linked.",
+          "from": "2026-12-05T16:00:00+02:00",
+          "to": "2026-12-07T16:00:00+02:00",
+          "status": "confirmed"
+        }
+      ],
+      "prep": [
+        "Log in any time between 16:00 and 22:00 SAST on Saturday to collect the free golden items.",
+        "Update Fortnite before Saturday evening. Dataminers report the event download is about 2.3 GB.",
+        "Join the Out of Time playlist when doors open at 20:20 SAST. Lobbies fill fast.",
+        "Be in before 21:00 SAST, or you miss the Solid Gold outfit.",
+        "Link Twitch to your Epic account for the Solid Gold Jonesy drop.",
+        "Record it if you want to keep it. The event is billed as one-time only."
+      ],
+      "sources": [
+        { "label": "Epic: Out of Time news post", "url": "https://www.fortnite.com/news/out-of-time-chapter-finale-event-or-december-5" },
+        { "label": "GGRecon: rewards and times", "url": "https://www.ggrecon.com/articles/fortnite-out-of-time-event-december-5/" },
+        { "label": "Timesaver: every free reward", "url": "https://timesaver.gg/blog/fortnite-out-of-time-rewards" }
+      ]
+    },
+    {
+      "id": "winterfest-2026",
+      "name": "Winterfest 2026",
+      "kind": "seasonal-event",
+      "status": "leaked",
+      "startsAt": "2026-12-17T00:00:00+02:00",
+      "timeTbd": true,
+      "summary": "Fortnite's yearly holiday event, with free daily presents and festive map changes. Leakers point to a Thursday 17 December start. Epic hasn't announced it.",
+      "rewards": [
+        {
+          "name": "Free daily presents",
+          "how": "Every Winterfest so far has had free presents to open daily. Nothing is announced for 2026 yet.",
+          "status": "rumored"
+        }
+      ],
+      "prep": ["Watch the Updates panel and Epic's channels for the official start time."],
+      "replay": null,
+      "sources": [{ "label": "Esports.net: Chapter 8 leaks and rumours", "url": "https://www.esports.net/wiki/guides/fortnite-chapter-8" }]
+    }
+  ],
+  "timeline": [
+    {
+      "id": "current-season",
+      "kind": "current-season",
+      "order": 1,
+      "title": "Current season",
+      "startsAt": "2026-11-01T10:12:00+02:00",
+      "thisCycle": "Treasure Hunters, Chapter 7's mini-season on Crossbones Isle (One Piece collab), with weekly Sunday content drops.",
+      "usually": "The season plays out: weekly quests, collabs and mid-season updates, while the battle pass counts down to its end date.",
+      "watchFor": [
+        "The battle pass end date in the Pass tab. It almost always matches the finale.",
+        "Mid-season patch notes and weekly story quests",
+        "Collab drops in the Item Shop"
+      ],
+      "announcements": ["Mid-season updates", "Collabs", "Weekly quests"],
+      "examples": [
+        { "label": "Chapter 7 · Treasure Hunters (2026)", "text": "A short mini-season that bridged Season 4 'Override' to the Chapter 7 finale." },
+        { "label": "Chapter 4 · Season OG (2023)", "text": "A month-long nostalgia season that ran right up to The Big Bang finale." }
+      ]
+    },
+    {
+      "id": "build-up",
+      "kind": "build-up",
+      "order": 2,
+      "title": "End-of-season build-up",
+      "startsAt": "2026-11-24T12:00:00+02:00",
+      "thisCycle": "On 24 Nov Epic announced 'Out of Time' for Saturday 5 Dec. The battle pass and the OG Pass both end that day, and the final Treasure Hours carry the season's biggest boosts.",
+      "usually": "Epic names the finale and sets its date and time. The season's last week brings boosted rewards, free login items and a countdown.",
+      "watchFor": [
+        "The finale's name and start time on @Fortnite and fortnite.com",
+        "An event playlist with a 'doors open' time",
+        "Free rewards for attending or logging in",
+        "Server-test playlists before big events"
+      ],
+      "announcements": ["Live event date and time", "Attendance rewards", "Twitch Drops"],
+      "examples": [
+        { "label": "Zero Hour (Chapter 6, 2025)", "text": "Announced ahead of time for 29 November. It started at 2 PM ET and lasted about half an hour." },
+        { "label": "Collision (Chapter 3 · Season 2, 2022)", "text": "The playlist opened about 30 minutes early, and everyone who logged in that day got a loading screen and a lobby track." }
+      ]
+    },
+    {
+      "id": "teasers",
+      "kind": "teasers",
+      "order": 3,
+      "title": "Storyline teasers",
+      "startsAt": "2026-11-30T16:29:00+02:00",
+      "thisCycle": "On 30 Nov Epic teased 'Infinite': an infinity logo with 'S1', the tagline 'The future has a beginning', key art of a new map, and a teaser site (portals.fortnite.com) with an 'Incoming Anomaly' countdown.",
+      "usually": "Cryptic posts, teaser sites, codes and key art hint at the next era before the finale reveals it.",
+      "watchFor": [
+        "Teaser images and countdown sites",
+        "Codes that unlock loading screens or clues",
+        "Key art of a new map",
+        "Logo or naming changes"
+      ],
+      "announcements": ["Next season's name", "First look at the map", "Battle pass date"],
+      "examples": [
+        { "label": "Fortnite Infinite (2026)", "text": "A code on the teaser site unlocked a loading screen of a hooded Brite Bomber and an armoured Peely." },
+        { "label": "Zero Hour (Chapter 6, 2025)", "text": "Finale teasers promised a Godzilla vs King Kong clash and a Kill Bill collab for the next season." }
+      ]
+    },
+    {
+      "id": "live-event",
+      "kind": "live-event",
+      "order": 4,
+      "title": "Live event",
+      "startsAt": "2026-12-05T20:20:00+02:00",
+      "thisCycle": "Out of Time: doors open at 20:20 SAST and the show starts at 21:00 SAST on Saturday 5 Dec. It's billed as one-time only.",
+      "usually": "A one-time, in-game story event in its own playlist. Other modes go offline while it runs. It usually lasts about half an hour and ends the chapter on a cliffhanger.",
+      "watchFor": [
+        "Join early: the lobby opens about 40 minutes before the start",
+        "Be in before the start time to earn attendance rewards",
+        "Record it, because most finales are never replayed"
+      ],
+      "announcements": ["The next era's trailer", "Downtime start time"],
+      "examples": [
+        { "label": "The End (Chapter 1, 2019)", "text": "A rocket launch set off a black hole that swallowed the island." },
+        { "label": "Zero Hour (Chapter 6, 2025)", "text": "Drew 10.5 million players and 3 million livestreams." }
+      ]
+    },
+    {
+      "id": "downtime",
+      "kind": "downtime",
+      "order": 5,
+      "title": "Downtime",
+      "startsAt": "2026-12-05T22:00:00+02:00",
+      "estimated": true,
+      "thisCycle": "Epic hasn't posted a downtime time yet. Expect servers to go offline shortly after the event. The Updates panel shows the live timer once Epic confirms it.",
+      "usually": "Servers go offline for the big update. It usually takes a few hours, or longer when a brand-new map arrives.",
+      "watchFor": [
+        "@FortniteStatus for the downtime start and the 'servers are back' post",
+        "Pre-loading the update where your platform allows it",
+        "The tracker's Updates panel for the live downtime timer"
+      ],
+      "announcements": ["Downtime start", "Update size", "Servers back"],
+      "examples": [
+        { "label": "Remix: The Finale → Chapter 6 (2024)", "text": "After the 30 November finale, servers came back with Chapter 6 at about 11:26 SAST on 1 December." },
+        { "label": "The End (Chapter 1, 2019)", "text": "The black hole kept the game unplayable for about a day and a half before Chapter 2 launched." }
+      ]
+    },
+    {
+      "id": "new-season",
+      "kind": "new-season",
+      "order": 6,
+      "title": "New season launch",
+      "startsAt": "2026-12-06T08:00:00+02:00",
+      "estimated": true,
+      "thisCycle": "Fortnite Infinite Season 1. Epic lists its battle pass for 5 Dec, and outlets expect the first matches by Sunday 6 Dec. The new map has snow biomes, red trees, a lagoon in the south-west and a giant wall across the north.",
+      "usually": "A new map or major map changes, a new battle pass, new weapons and mechanics, and a launch trailer.",
+      "watchFor": [
+        "Patch notes for new weapons and mobility",
+        "The battle pass trailer and collab reveals",
+        "Map changes, reflected in Best Landing Spots"
+      ],
+      "announcements": ["Battle pass trailer", "Patch notes", "Collab roadmap"],
+      "examples": [
+        { "label": "Fracture → Chapter 4 (2022)", "text": "Chapter 4 arrived the next day on a new island built with Unreal Engine 5.1." },
+        { "label": "The Big Bang → Chapter 5 (2023)", "text": "Chapter 5 launched the next day, the same week LEGO Fortnite, Rocket Racing and Fortnite Festival arrived." }
+      ]
+    }
+  ],
+  "signals": [
+    {
+      "id": "finale-announced",
+      "category": "epic-indicator",
+      "title": "A named finale with a date",
+      "description": "Epic announces a finale event by name, with a fixed date and time, one to two weeks ahead.",
+      "likelihood": "high",
+      "seenThisCycle": true,
+      "evidence": "'Out of Time' was announced on 24 Nov for Saturday 5 Dec.",
+      "sourceUrl": "https://beebom.com/fortnite-chapter-7-finale-out-of-time-live-event-announced/amp/"
+    },
+    {
+      "id": "pass-end-date",
+      "category": "epic-indicator",
+      "title": "The battle pass ends that same day",
+      "description": "The season's end date in the Pass tab lines up with the finale.",
+      "likelihood": "high",
+      "seenThisCycle": true,
+      "evidence": "Treasure Hunters and the OG Pass both end on 5 Dec."
+    },
+    {
+      "id": "teaser-site",
+      "category": "epic-indicator",
+      "title": "Teaser site, countdown or codes",
+      "description": "A dedicated teaser page, a countdown or an in-game code hints at what's next.",
+      "likelihood": "high",
+      "seenThisCycle": true,
+      "evidence": "portals.fortnite.com shows an 'Incoming Anomaly' countdown and accepts a code that unlocks a loading screen.",
+      "sourceUrl": "https://timesaver.gg/blog/fortnite-infinite"
+    },
+    {
+      "id": "playlist-lockdown",
+      "category": "event-pattern",
+      "title": "Other playlists switched off for the event",
+      "description": "Epic takes its other modes offline so everyone is in the event.",
+      "likelihood": "high",
+      "seenThisCycle": true,
+      "evidence": "All other By Epic playlists are unavailable while Out of Time runs."
+    },
+    {
+      "id": "final-week-boosts",
+      "category": "event-pattern",
+      "title": "Last-week reward boosts",
+      "description": "The final days bring boosted XP, drops or free rewards to bring players back before the end.",
+      "likelihood": "possible",
+      "seenThisCycle": true,
+      "evidence": "The final Treasure Hours have the highest boosts of the season."
+    },
+    {
+      "id": "december-finale",
+      "category": "event-pattern",
+      "title": "Chapters end in late November or early December",
+      "description": "Every chapter change since 2021 has landed between 29 Nov and 5 Dec, usually on a Saturday.",
+      "likelihood": "high",
+      "seenThisCycle": true,
+      "evidence": "2021: 4 Dec · 2022: 3 Dec · 2023: 2 Dec · 2024: 30 Nov · 2025: 29 Nov · 2026: 5 Dec."
+    },
+    {
+      "id": "new-map-art",
+      "category": "map",
+      "title": "Key art of a new map",
+      "description": "Epic shows the next island before launch, usually in teaser art.",
+      "likelihood": "high",
+      "seenThisCycle": true,
+      "evidence": "Key art shows snow biomes, red trees, a south-west lagoon and a giant wall across the north.",
+      "sourceUrl": "https://timesaver.gg/blog/fortnite-infinite"
+    },
+    {
+      "id": "island-damage",
+      "category": "map",
+      "title": "Visible damage or anomalies on the current map",
+      "description": "Cracks, rifts, storms or strange objects appear on the island in the final weeks.",
+      "likelihood": "possible",
+      "seenThisCycle": false
+    },
+    {
+      "id": "villain-reveal",
+      "category": "story",
+      "title": "A big story reveal is promised",
+      "description": "The chapter's central mystery is set up to be resolved at the finale.",
+      "likelihood": "high",
+      "seenThisCycle": true,
+      "evidence": "The event is expected to reveal who is behind Captain X's mask."
+    },
+    {
+      "id": "new-cast",
+      "category": "story",
+      "title": "New characters in teaser art",
+      "description": "Teasers show familiar characters in new looks, or new faces, ahead of the next era.",
+      "likelihood": "possible",
+      "seenThisCycle": true,
+      "evidence": "The teaser loading screen shows a hooded Brite Bomber and an armoured Peely."
+    },
+    {
+      "id": "leaked-schedules",
+      "category": "community",
+      "title": "Leaked update schedules",
+      "description": "Dataminers post expected dates. They're often close, but not always right.",
+      "likelihood": "possible",
+      "seenThisCycle": true,
+      "evidence": "An earlier leaked schedule pointed to 28 Nov. The finale landed a week later."
+    },
+    {
+      "id": "fan-theories",
+      "category": "community",
+      "title": "Fan theories about the next map",
+      "description": "Community theories that spread after a teaser.",
+      "likelihood": "speculation",
+      "seenThisCycle": true,
+      "evidence": "Theories about an expanding map or a rotation between two islands, from r/FortniteBR."
+    },
+    {
+      "id": "name-leaks",
+      "category": "community",
+      "title": "Unconfirmed location names",
+      "description": "Names spotted in codes or files before Epic confirms them.",
+      "likelihood": "speculation",
+      "seenThisCycle": true,
+      "evidence": "'Barrier Bay' appeared in the teaser code's text. It isn't a confirmed location."
+    }
+  ],
+  "predictions": [
+    {
+      "id": "captain-x-unmasked",
+      "category": "storyline",
+      "title": "Captain X is unmasked during Out of Time",
+      "confidence": 90,
+      "evidence": [
+        "Outlets covering Epic's announcement say the event is set to reveal who is behind Captain X's mask",
+        "Captain X is one of the five Solid Gold attendance outfits",
+        "Epic bills the event as the end of Chapter 7 and 'the beginning of something new'"
+      ],
+      "reasoning": "Chapter finales normally resolve the chapter's central mystery on screen, and this one has been set up all season.",
+      "impact": "It sets up Infinite Season 1's story. Captain X's identity may shape the new map's bosses or factions.",
+      "basis": "confirmed",
+      "sources": [{ "label": "GGRecon", "url": "https://www.ggrecon.com/articles/fortnite-out-of-time-event-december-5/" }]
+    },
+    {
+      "id": "winter-theme",
+      "category": "theme",
+      "title": "Infinite Season 1 has a winter theme",
+      "confidence": 75,
+      "evidence": ["Key art shows large snow biomes", "The launch lands in December, right before Winterfest"],
+      "reasoning": "The confirmed key art plus the timing make a winter-heavy season the safest bet.",
+      "impact": "Expect winter POIs and possibly snow mobility or vehicles. Early landing-spot rankings will lean on the new biomes.",
+      "basis": "confirmed",
+      "sources": [{ "label": "Timesaver: Fortnite Infinite", "url": "https://timesaver.gg/blog/fortnite-infinite" }]
+    },
+    {
+      "id": "launch-by-sunday",
+      "category": "schedule",
+      "title": "Infinite Season 1 is playable by Sunday 6 December (SAST)",
+      "confidence": 70,
+      "evidence": [
+        "Epic's battle pass post lists 5 December",
+        "Zero Hour (2025) went straight into downtime, and Chapter 7 launched the same day",
+        "Remix: The Finale (2024) was followed by Chapter 6 the next morning",
+        "No downtime time had been posted by 3 December"
+      ],
+      "reasoning": "Recent chapter changes all relaunched within about a day. A brand-new map can mean a longer downtime, so this isn't certain.",
+      "impact": "Expect several hours offline on Saturday night (SAST). The Updates panel shows the downtime once Epic confirms it.",
+      "basis": "rumored",
+      "sources": [{ "label": "GGRecon: Infinite Season 1", "url": "https://www.ggrecon.com/articles/fortnite-infinite-season-1-december-5/" }]
+    },
+    {
+      "id": "winterfest-17",
+      "category": "schedule",
+      "title": "Winterfest 2026 starts around 17 December",
+      "confidence": 65,
+      "evidence": ["A leaked date of Thursday 17 December", "Winterfest has run every December"],
+      "reasoning": "The tradition is near-certain, but the exact date comes from a leak.",
+      "impact": "Free daily presents and festive map changes in Infinite's first weeks.",
+      "basis": "leaked",
+      "sources": [{ "label": "Esports.net", "url": "https://www.esports.net/wiki/guides/fortnite-chapter-8" }]
+    },
+    {
+      "id": "chapters-retired",
+      "category": "teaser",
+      "title": "Numbered chapters are replaced by an ongoing 'Infinite' season count",
+      "confidence": 60,
+      "evidence": ["The new logo shows an infinity symbol with 'S1' instead of a chapter number", "Epic hasn't used the name 'Chapter 8' anywhere"],
+      "reasoning": "The branding strongly suggests it, but Epic hasn't said outright that chapters are over.",
+      "impact": "Season numbering restarts at S1, and future 'chapter-ending' events may become season finales instead.",
+      "basis": "confirmed",
+      "sources": [{ "label": "Timesaver: Fortnite Infinite", "url": "https://timesaver.gg/blog/fortnite-infinite" }]
+    },
+    {
+      "id": "northern-wall",
+      "category": "map",
+      "title": "The giant northern wall hides an area that opens later",
+      "confidence": 45,
+      "evidence": ["Key art shows a huge wall across the north of the new map"],
+      "reasoning": "Something that large in key art usually matters to the story, and Fortnite often changes or opens map areas as a season's story moves on. Nothing confirms it yet.",
+      "impact": "A mid-season map expansion would shake up landing spots and rotations.",
+      "basis": "confirmed"
+    },
+    {
+      "id": "mobility-returns",
+      "category": "mechanics",
+      "title": "Slipstreams and air tubes return",
+      "confidence": 35,
+      "evidence": ["Map leaks point to the return of Slipstreams and Air Tubes"],
+      "reasoning": "This comes from leaks only, and Epic hasn't shown any mobility features.",
+      "impact": "Faster rotations. Landing spots near mobility would rise in the rankings.",
+      "basis": "leaked",
+      "sources": [{ "label": "TheClick: Chapter 8 map leaks", "url": "https://www.theclick.gg/?p=115183" }]
+    },
+    {
+      "id": "marvel-villain",
+      "category": "collab",
+      "title": "A Marvel villain collab in Season 1",
+      "confidence": 20,
+      "evidence": ["A Reddit theory based on the credits in a teaser"],
+      "reasoning": "Guesswork from a single teaser detail. Nothing official or leaked backs it up.",
+      "impact": "A villain-themed mythic or boss, if it happens.",
+      "basis": "rumored"
+    },
+    {
+      "id": "two-maps",
+      "category": "theory",
+      "title": "The map expands or rotates between two islands",
+      "confidence": 15,
+      "evidence": ["Fan theories on r/FortniteBR after the 'Infinite' reveal"],
+      "reasoning": "Pure speculation, built around the word 'Infinite'.",
+      "impact": "Would change how landing spots work entirely. Treat it as a fun theory.",
+      "basis": "rumored"
+    }
+  ],
+  "checklist": [
+    { "id": "battle-pass", "label": "Complete the battle pass", "detail": "Treasure Hunters ends on 5 Dec. Any tiers left after that are gone." },
+    { "id": "story-quests", "label": "Finish the story quests", "detail": "They usually unlock rewards and set up the finale's story." },
+    { "id": "claim-rewards", "label": "Claim your rewards", "detail": "Check the Pass and Quests tabs for anything unlocked but not yet claimed." },
+    { "id": "save-vbucks", "label": "Save V-Bucks", "detail": "A new battle pass and launch-week Item Shop arrive with Infinite Season 1." },
+    { "id": "download-updates", "label": "Download updates", "detail": "Update before Saturday evening. The event content is reportedly about 2.3 GB." },
+    { "id": "golden-login", "label": "Log in for the golden items", "detail": "16:00–22:00 SAST Saturday: 'Brella, wrap and back bling." },
+    { "id": "link-twitch", "label": "Link Twitch", "detail": "Needed for the Solid Gold Jonesy drop (Sat 16:00 to Mon 16:00 SAST)." },
+    { "id": "join-early", "label": "Join the event early", "detail": "Doors open at 20:20 SAST. Be in before 21:00 for the Solid Gold outfit." },
+    { "id": "graphics", "label": "Adjust graphics settings", "detail": "Events are effects-heavy. Lower settings or turn on performance mode if your device struggles. On phones, plug in and close other apps." }
+  ],
+  "archive": [
+    {
+      "id": "zero-hour-2025",
+      "name": "Zero Hour",
+      "kind": "chapter-finale",
+      "date": "2025-11-29T21:00:00+02:00",
+      "ended": "Chapter 6",
+      "ledTo": "Chapter 7. Downtime began right after the event, and Chapter 7 launched the same day.",
+      "summary": "Chapter 6's finale, about half an hour long. It drew 10.5 million players and 3 million livestreams.",
+      "impact": "Showed Epic can turn a finale straight into a new chapter on the same day.",
+      "sourceUrl": "https://respawn.outlookindia.com/gaming/gaming-news/fortnites-zero-hour-draws-105m-players-worldwide"
+    },
+    {
+      "id": "remix-finale-2024",
+      "name": "Remix: The Finale",
+      "kind": "chapter-finale",
+      "date": "2024-11-30T21:00:00+02:00",
+      "ended": "Chapter 5 · Chapter 2 Remix",
+      "ledTo": "Chapter 6 · Season 1 'Hunters', with servers back at about 11:26 SAST on 1 Dec 2024.",
+      "summary": "The Chapter 2 Remix season ended with a music finale featuring Snoop Dogg, Eminem and Ice Spice, plus a Juice WRLD tribute.",
+      "impact": "Cemented concerts as a way to close a chapter.",
+      "sourceUrl": "https://beebom.com/fortnite-live-event/"
+    },
+    {
+      "id": "big-bang-2023",
+      "name": "The Big Bang",
+      "kind": "chapter-finale",
+      "date": "2023-12-02T21:00:00+02:00",
+      "ended": "Chapter 4 · Season OG",
+      "ledTo": "Chapter 5 · Season 1, the next day. LEGO Fortnite, Rocket Racing and Fortnite Festival launched the same week.",
+      "summary": "Fortnite OG's month-long nostalgia season ended in a cosmic finale that included an Eminem performance.",
+      "impact": "Turned Fortnite from one battle royale into a platform of several games.",
+      "sourceUrl": "https://beebom.com/fortnite-live-event/"
+    },
+    {
+      "id": "fracture-2022",
+      "name": "Fracture",
+      "kind": "chapter-finale",
+      "date": "2022-12-03T23:00:00+02:00",
+      "ended": "Chapter 3",
+      "ledTo": "Chapter 4 · Season 1, on a new island built with Unreal Engine 5.1 (4 Dec 2022).",
+      "summary": "The Herald's chrome takeover broke the Chapter 3 island apart.",
+      "impact": "A visual leap: the next chapter moved to Unreal Engine 5.1.",
+      "sourceUrl": "https://beebom.com/fortnite-live-event/"
+    },
+    {
+      "id": "collision-2022",
+      "name": "Collision",
+      "kind": "season-finale",
+      "date": "2022-06-04T22:00:00+02:00",
+      "ended": "Chapter 3 · Season 2",
+      "ledTo": "Chapter 3 · Season 3",
+      "summary": "The Seven and the Imagined Order clashed over the Zero Point, ending in a mech battle against the IO's doomsday machine.",
+      "impact": "A season finale, not a chapter ending. It shows Epic also runs big story events between chapters.",
+      "sourceUrl": "https://www.pcgamer.com/fortnite-collision-event-time"
+    },
+    {
+      "id": "the-end-2021",
+      "name": "The End (Chapter 2)",
+      "kind": "chapter-finale",
+      "date": "2021-12-04T23:00:00+02:00",
+      "ended": "Chapter 2",
+      "ledTo": "Chapter 3 · Season 1 'Flipped', on a new island.",
+      "summary": "The fight against the Cube Queen ended with the island being flipped over, closing Chapter 2.",
+      "impact": "Brought back the name 'The End' and set the December rhythm for chapter changes.",
+      "sourceUrl": "https://www.pcgamer.com/uk/fortnite-the-end-event-chapter-3/"
+    },
+    {
+      "id": "the-end-2019",
+      "name": "The End (Chapter 1)",
+      "kind": "chapter-finale",
+      "date": "2019-10-13T20:00:00+02:00",
+      "ended": "Chapter 1 · Season X",
+      "ledTo": "Chapter 2 · Season 1, on a new island with swimming, fishing and boats (15 Oct 2019).",
+      "summary": "A rocket launch and a meteor shower ended with a black hole swallowing the original island. For about a day and a half, the game showed nothing but the black hole.",
+      "impact": "The first chapter change, and proof that a live event could reset the whole game.",
+      "sourceUrl": "https://www.gamespot.com/gallery/all-fortnite-live-events-so-far/2900-4115/"
+    }
+  ]
+}

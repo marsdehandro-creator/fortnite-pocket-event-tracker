@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { track } from "../analytics/track";
 import type { AlertsState } from "../hooks/useAlerts";
 import type { CompetitiveEvent, TeamFormat, UpdateEvent } from "../types/events";
 import { buildIcs, downloadIcs, eventToIcsEntry, updateToIcsEntry } from "../notifications/ics";
-import { alertableEvents, alertableUpdates, nextAlert } from "../notifications/plan";
+import { alertableEvents, alertableUpdates, nextAlert, type AlertPrefs } from "../notifications/plan";
 import { FORMAT_LABEL, FORMATS, LOCAL_REGIONS, regionLabel } from "../utils/labels";
 import { formatSASTDateTime } from "../utils/time";
 import { availableRegions, TOURNAMENT_CATEGORIES, TOURNAMENT_CATEGORY_LABEL, type TournamentCategory } from "../utils/tournaments";
@@ -85,18 +86,28 @@ export function AlertsDialog({ open, onClose, alerts, events, updates, now }: Al
   const on = prefs.enabled && permission === "granted";
   const iosNeedsHomeScreen = support.ios && !support.standalone && !support.notifications;
 
+  const changePrefs = (field: "tournaments" | "updates" | "categories" | "regions" | "formats", update: (p: AlertPrefs) => AlertPrefs) => {
+    track("alerts_filters", { field });
+    setPrefs(update);
+  };
+
   const turnOn = async () => {
     const result = await alerts.enable();
+    track("alerts_enable", { result });
     if (result === "denied") setMessage("Notifications are blocked for this site. Allow them in your browser's site settings, then try again.");
     else if (result === "unsupported") setMessage("This browser can't show notifications — use the calendar option below.");
     else if (result === "granted") setMessage("Alerts are on for this device.");
   };
 
-  const test = async () => setMessage((await alerts.sendTest()) ? "Test alert sent — check your notifications." : "Couldn't show a test alert on this device.");
+  const test = async () => {
+    track("alerts_test", {});
+    setMessage((await alerts.sendTest()) ? "Test alert sent — check your notifications." : "Couldn't show a test alert on this device.");
+  };
 
   const exportCalendar = () => {
     const ics = buildIcs([...matching.map(eventToIcsEntry), ...matchingUpdates.map(updateToIcsEntry)], now);
     downloadIcs("fortnite-alerts.ics", ics);
+    track("calendar_export", { scope: "bulk", count: matching.length + matchingUpdates.length });
     setMessage(`Calendar file with ${matching.length + matchingUpdates.length} events downloaded — open it to add them with both reminders.`);
   };
 
@@ -154,13 +165,13 @@ export function AlertsDialog({ open, onClose, alerts, events, updates, now }: Al
           <section className="alerts__section">
             <Switch
               checked={prefs.tournaments}
-              onChange={(v) => setPrefs((p) => ({ ...p, tournaments: v }))}
+              onChange={(v) => changePrefs("tournaments", (p) => ({ ...p, tournaments: v }))}
               label="Tournaments"
               hint="2 days and 2 hours before each matching session"
             />
             <Switch
               checked={prefs.updates}
-              onChange={(v) => setPrefs((p) => ({ ...p, updates: v }))}
+              onChange={(v) => changePrefs("updates", (p) => ({ ...p, updates: v }))}
               label="Scheduled updates & downtime"
               hint="2 days and 2 hours before servers go down"
             />
@@ -172,15 +183,15 @@ export function AlertsDialog({ open, onClose, alerts, events, updates, now }: Al
                 label="Tournament types"
                 options={TOURNAMENT_CATEGORIES}
                 selected={prefs.categories}
-                onToggle={(c) => setPrefs((p) => ({ ...p, categories: toggle(p.categories, c) }))}
+                onToggle={(c) => changePrefs("categories", (p) => ({ ...p, categories: toggle(p.categories, c) }))}
                 optionLabel={(c) => TOURNAMENT_CATEGORY_LABEL[c]}
               />
               <MultiChips<string>
                 label="Regions"
                 options={regions}
                 selected={prefs.regions}
-                onToggle={(r) => setPrefs((p) => ({ ...p, regions: toggle(p.regions, r) }))}
-                onAll={() => setPrefs((p) => ({ ...p, regions: [] }))}
+                onToggle={(r) => changePrefs("regions", (p) => ({ ...p, regions: toggle(p.regions, r) }))}
+                onAll={() => changePrefs("regions", (p) => ({ ...p, regions: [] }))}
                 optionLabel={(r) => regionLabel(r)}
                 allLabel="All regions"
               />
@@ -188,8 +199,8 @@ export function AlertsDialog({ open, onClose, alerts, events, updates, now }: Al
                 label="Formats"
                 options={FORMATS}
                 selected={prefs.formats}
-                onToggle={(f) => setPrefs((p) => ({ ...p, formats: toggle(p.formats, f) }))}
-                onAll={() => setPrefs((p) => ({ ...p, formats: [] }))}
+                onToggle={(f) => changePrefs("formats", (p) => ({ ...p, formats: toggle(p.formats, f) }))}
+                onAll={() => changePrefs("formats", (p) => ({ ...p, formats: [] }))}
                 optionLabel={(f) => FORMAT_LABEL[f]}
                 allLabel="All formats"
               />

@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { sanitizeQuery } from "../analytics/events";
+import { track } from "../analytics/track";
 import type { TrackerData } from "../types/events";
 import { normalizeText } from "../utils/discoveries";
 import { DISCOVERY_CATEGORY_LABEL, eventTypeLabel, FORMAT_LABEL, MAP_CHANGE_LABEL, UPDATE_KIND_LABEL } from "../utils/labels";
@@ -73,6 +75,14 @@ export function SearchDialog({ open, data, onClose, onSelect }: SearchDialogProp
   const [query, setQuery] = useState("");
   const index = useMemo(() => buildIndex(data), [data]);
 
+  // Analytics: what people searched for and whether anything matched (zero-result searches = content gaps).
+  const lastSearch = useRef({ query: "", results: 0 });
+  const wasOpen = useRef(false);
+  useEffect(() => {
+    if (wasOpen.current && !open && lastSearch.current.query) track("search", lastSearch.current);
+    wasOpen.current = open;
+  }, [open]);
+
   useEffect(() => {
     const d = dialogRef.current;
     if (!d) return;
@@ -87,6 +97,7 @@ export function SearchDialog({ open, data, onClose, onSelect }: SearchDialogProp
   const groups = (Object.keys(GROUP_LABEL) as FocusKind[])
     .map((kind) => ({ kind, items: matches.filter((m) => m.kind === kind).slice(0, MAX_PER_GROUP) }))
     .filter((g) => g.items.length);
+  lastSearch.current = { query: sanitizeQuery(query), results: matches.length };
 
   const choose = (r: Result) => {
     onClose();

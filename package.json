@@ -10,7 +10,9 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "sync:tournaments": "vite-node scripts/sync-tournaments.ts --"
+    "sync:tournaments": "vite-node scripts/sync-tournaments.ts --",
+    "admin": "vite --config admin/vite.config.ts --open",
+    "admin:serve": "vite --config admin/vite.config.ts"
   },
   "dependencies": {
     "react": "18.3.1",

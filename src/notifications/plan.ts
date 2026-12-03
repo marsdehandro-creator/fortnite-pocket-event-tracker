@@ -163,7 +163,7 @@ export function toNotifications(alerts: DueAlert[], now: number): AlertNotificat
         tag: first.key,
         title: `${first.title} ${verb} ${startsPhrase(first.startsAt, now)}`,
         body: `${first.detail} · ${formatSASTDateTime(first.startsAt)}`,
-        url: `./?${param}=${encodeURIComponent(first.id)}#${anchor}`,
+        url: `./?${param}=${encodeURIComponent(first.id)}&src=alert#${anchor}`,
         keys: [first.key],
       };
     }
@@ -176,7 +176,7 @@ export function toNotifications(alerts: DueAlert[], now: number): AlertNotificat
       tag: `${first.source}:${first.lead}:${items.map((a) => a.id).join(",")}`.slice(0, 200),
       title: `${items.length} ${noun} start ${window}`,
       body: lines.join("\n"),
-      url: `./#${anchor}`,
+      url: `./?src=alert#${anchor}`,
       keys: items.map((a) => a.key),
     };
   });

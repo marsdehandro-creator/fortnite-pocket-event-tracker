@@ -113,6 +113,24 @@ The site is an installable Progressive Web App: `public/manifest.webmanifest` (1
   - **iPhone/iPad:** there is no install API, so the button opens Share → Add to Home Screen steps. Safari can't see the Home Screen app, which keeps separate storage, so "I've added it" hides the button in Safari from then on. Inside the Home Screen app it never shows.
   - **Firefox desktop / desktop Safari:** no button. They have no install API, and installing goes through the browser menu.
 
+## Live Events & Chapter Timeline page
+
+A second page at `live-events/`, linked from the top bar. It has a countdown to the next confirmed live event, the next event's rewards and prep steps, an interactive season-to-season timeline, chapter-ending signs rated 🟢 / 🟡 / 🔴, evidence-based predictions, a prep checklist saved per device, and an archive of past finales. Confirmed, rumoured and leaked information is always labelled.
+
+- **Content:** all of it lives in `public/data/live-events.json`, fetched at runtime and validated. Adding an event, prediction or archive entry needs no code change. Countdown phases and the current timeline stage are derived from the timestamps.
+- **Design and data docs:** `docs/LIVE_EVENTS.md` has the layout, wireframes, component hierarchy, JSON examples and the suggested API schema.
+- **Multi-page build:** `vite.config.ts` builds both pages. Nested pages declare `<meta name="site-root" content="../">`, and data, the service worker and icons always resolve from the site root via `src/utils/siteUrl.ts`.
+
+## Usage analytics
+
+Anonymous usage tracking is built in but **off**. With `VITE_ANALYTICS_URL` empty (the default in `.env`), nothing is sent, nothing is stored on visitors' devices, and the bundler strips the sending code from the build.
+
+- **Contract:** `src/analytics/events.ts` lists every event and its fields: visits (`app_open`, with installed/browser, source, device type and alerts on/off), panel opens, filter changes, searches (trimmed and lower-cased), install and alert funnels, calendar exports, data age, errors, offline launches and Core Web Vitals. Nothing else may be sent.
+- **Sending:** `src/analytics/track.ts` uses `navigator.sendBeacon` to post `{event, props, device, ts}` to the collector. `device` is a random ID in localStorage, created only once tracking is on. There are no cookies and no fingerprinting, and browsers with Global Privacy Control or Do Not Track enabled are skipped.
+- **Turning it on:** point `VITE_ANALYTICS_URL` at a collector you control (for example a Cloudflare Worker + D1, or a proxy to a hosted analytics API), then rebuild.
+
+**Admin dashboard (local only):** `npm run admin` opens a usage dashboard with charts and auto-generated recommendations at http://127.0.0.1:8794. It lives in `admin/`, which is git-ignored and never built or deployed. Until a collector exists it shows clearly labelled sample data. A real source only needs to produce the `Report` shape in `admin/src/report.ts`.
+
 ## Live data API (optional)
 
 Set `VITE_TRACKER_API_URL` in `.env` (or as a build variable). The app then fetches `{base}/updates`, `/events`, `/seasons`, `/discoveries`, `/pois` and `/map-changes`, each returning the same `{ updatedAt, items }` envelope as the JSON files. It re-polls every 5 minutes and falls back to the bundled JSON on any error or invalid response. New providers implement `TrackerDataSource` in `src/types/events.ts`.

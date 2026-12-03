@@ -110,7 +110,7 @@ describe("notifications", () => {
     const [n] = toNotifications(plan(START - 2 * H), START - 2 * H);
     expect(n.title).toBe("Trios Cash Cup starts in 2h");
     expect(n.body).toContain("Session 1 · EU");
-    expect(n.url).toBe("./?event=trios-eu-1#events");
+    expect(n.url).toBe("./?event=trios-eu-1&src=alert#events");
   });
 
   it("batches several sessions into one notification", () => {

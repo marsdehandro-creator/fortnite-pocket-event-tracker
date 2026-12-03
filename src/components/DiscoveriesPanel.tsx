@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import { track } from "../analytics/track";
 import type { DiscoveryCategory, MapDiscovery, Season } from "../types/intel";
 import { usePersistentState } from "../hooks/usePersistentState";
 import { countByCategory, filterDiscoveries, isNewDiscovery, pickFeatured } from "../utils/discoveries";
@@ -195,7 +196,10 @@ export function DiscoveriesPanel({ discoveries, seasons, now, focus }: { discove
               now={now}
               featured={!isFiltering && d.id === featured?.id}
               selected={selectedId === d.id}
-              onSelect={() => setSelectedId((cur) => (cur === d.id ? null : d.id))}
+              onSelect={() => {
+                if (selectedId !== d.id) track("panel_open", { panel: "secrets" });
+                setSelectedId((cur) => (cur === d.id ? null : d.id));
+              }}
             />
           ))}
         </div>
@@ -207,7 +211,15 @@ export function DiscoveriesPanel({ discoveries, seasons, now, focus }: { discove
 
       <div className="panel-foot">
         {!isFiltering && list.length > COLLAPSED_TILES && (
-          <button type="button" className="text-button" aria-expanded={expanded} onClick={() => setExpanded((v) => !v)}>
+          <button
+            type="button"
+            className="text-button"
+            aria-expanded={expanded}
+            onClick={() => {
+              if (!expanded) track("view_all", { panel: "secrets" });
+              setExpanded((v) => !v);
+            }}
+          >
             {expanded ? "Show fewer" : `View all ${list.length} discoveries`}
           </button>
         )}

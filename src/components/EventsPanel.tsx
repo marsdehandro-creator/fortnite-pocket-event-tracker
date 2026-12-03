@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { track } from "../analytics/track";
 import type { CompetitiveEvent, CompetitiveStatus, SyncLog, TeamFormat } from "../types/events";
 import { usePersistentState } from "../hooks/usePersistentState";
 import { buildIcs, downloadIcs, eventToIcsEntry } from "../notifications/ics";
@@ -66,7 +67,11 @@ function Description({ text }: { text: string }) {
     <div className="row__description">
       <p className={long && !more ? "row__description--clamped" : undefined}>{text}</p>
       {long && (
-        <button type="button" className="row__more" aria-expanded={more} onClick={() => setMore((m) => !m)}>
+        <button type="button" className="row__more" aria-expanded={more} onClick={() => {
+            if (!more) track("read_more", {});
+            setMore((m) => !m);
+          }}
+        >
           {more ? "Show less" : "Read more"}
         </button>
       )}
@@ -174,13 +179,16 @@ function EventRow({ row, now, open, onToggle }: { row: Row; now: number; open: b
                 <button
                   type="button"
                   className="source-link row__calendar"
-                  onClick={() => downloadIcs(`${event.id}.ics`, buildIcs([eventToIcsEntry(event)]))}
+                  onClick={() => {
+                    track("calendar_export", { scope: "single", count: 1 });
+                    downloadIcs(`${event.id}.ics`, buildIcs([eventToIcsEntry(event)]));
+                  }}
                 >
                   Add to calendar
                 </button>
               )}
               {event.rulesUrl && (
-                <a className="source-link" href={event.rulesUrl} target="_blank" rel="noopener noreferrer">
+                <a className="source-link" href={event.rulesUrl} target="_blank" rel="noopener noreferrer" onClick={() => track("outbound", { kind: "rules" })}>
                   Official rules ↗
                 </a>
               )}
@@ -271,12 +279,18 @@ export function EventsPanel({ events, now, focus, loading, failed, updatedAt, lo
       title="Upcoming Competitive Events"
       expandLabel={filtered.length > COLLAPSED_ROWS || expanded ? `View all ${STATUS_SHORT[statusFilter]} (${filtered.length})` : undefined}
       expanded={expanded}
-      onToggleExpanded={() => setExpanded((v) => !v)}
+      onToggleExpanded={() => {
+        if (!expanded) track("view_all", { panel: "events" });
+        setExpanded((v) => !v);
+      }}
     >
       <ChipFilter
         options={TYPE_OPTIONS}
         value={typeFilter}
-        onChange={setTypeFilter}
+        onChange={(v) => {
+          track("filter_change", { filter: "type", value: v });
+          setTypeFilter(v);
+        }}
         counts={typeCounts}
         label={(t) => (t === "all" ? "All" : TOURNAMENT_CATEGORY_LABEL[t])}
         ariaLabel="Filter tournaments by type"
@@ -285,7 +299,10 @@ export function EventsPanel({ events, now, focus, loading, failed, updatedAt, lo
       <div className="mini-filters">
         <label className="mini-select">
           <span className="sr-only">Status</span>
-          <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value as StatusFilter)} aria-label="Filter tournaments by status">
+          <select value={statusFilter} onChange={(e) => {
+              track("filter_change", { filter: "status", value: e.target.value });
+              setStatusFilter(e.target.value as StatusFilter);
+            }} aria-label="Filter tournaments by status">
             {statusOptions.map((s) => (
               <option key={s} value={s}>
                 {EVENT_STATUS_LABEL[s]} ({statusCounts[s]})
@@ -295,7 +312,10 @@ export function EventsPanel({ events, now, focus, loading, failed, updatedAt, lo
         </label>
         <label className="mini-select">
           <span className="sr-only">Format</span>
-          <select value={formatFilter} onChange={(e) => setFormatFilter(e.target.value as FormatFilter)} aria-label="Filter tournaments by team format">
+          <select value={formatFilter} onChange={(e) => {
+              track("filter_change", { filter: "format", value: e.target.value });
+              setFormatFilter(e.target.value as FormatFilter);
+            }} aria-label="Filter tournaments by team format">
             {FORMAT_OPTIONS.map((f) => (
               <option key={f} value={f}>
                 {f === "all" ? "All formats" : FORMAT_SHORT[f]} ({formatCounts[f]})
@@ -305,7 +325,10 @@ export function EventsPanel({ events, now, focus, loading, failed, updatedAt, lo
         </label>
         <label className="mini-select">
           <span className="sr-only">Region</span>
-          <select value={region} onChange={(e) => setRegionFilter(e.target.value)} aria-label="Filter tournaments by region">
+          <select value={region} onChange={(e) => {
+              track("filter_change", { filter: "region", value: e.target.value });
+              setRegionFilter(e.target.value);
+            }} aria-label="Filter tournaments by region">
             <option value="all">All regions</option>
             {regions.map((r) => (
               <option key={r} value={r}>
@@ -326,7 +349,10 @@ export function EventsPanel({ events, now, focus, loading, failed, updatedAt, lo
       ) : visible.length ? (
         <div className="rows">
           {visible.map((row) => (
-            <EventRow key={row.event.id} row={row} now={now} open={openId === row.event.id} onToggle={() => setOpenId((cur) => (cur === row.event.id ? null : row.event.id))} />
+            <EventRow key={row.event.id} row={row} now={now} open={openId === row.event.id} onToggle={() => {
+              if (openId !== row.event.id) track("panel_open", { panel: "events" });
+              setOpenId((cur) => (cur === row.event.id ? null : row.event.id));
+            }} />
           ))}
         </div>
       ) : (

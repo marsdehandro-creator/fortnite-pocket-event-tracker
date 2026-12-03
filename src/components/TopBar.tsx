@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from "react";
+import { track } from "../analytics/track";
 import { createPortal } from "react-dom";
 import type { StatusTone } from "../utils/status";
 import { EPIC_STATUS_PAGE } from "../utils/liveStatus";
+import { siteUrl } from "../utils/siteUrl";
 import { formatSASTTime, SAST_LABEL } from "../utils/time";
 import { BellIcon, ChevronDown, CloseIcon, DownloadIcon, MenuIcon, SearchIcon } from "./Icons";
 
@@ -13,9 +15,9 @@ const SECTIONS = [
 ] as const;
 
 const EXTERNAL = [
-  { href: EPIC_STATUS_PAGE, label: "Epic status page" },
-  { href: "https://www.fortnite.com/competitive", label: "Fortnite Competitive" },
-];
+  { href: EPIC_STATUS_PAGE, label: "Epic status page", kind: "epic_status" },
+  { href: "https://www.fortnite.com/competitive", label: "Fortnite Competitive", kind: "competitive" },
+] as const;
 
 interface TopBarProps {
   now: number;
@@ -28,6 +30,8 @@ interface TopBarProps {
   /** Show the "Install app" button — only while the app isn't installed on this device. */
   canInstall: boolean;
   onInstall: () => void;
+  /** Which page the bar sits on. Section links point back to the home page from other pages. */
+  page?: "home" | "live-events";
 }
 
 /** Highlights the nav link for whichever section is currently in view. */
@@ -49,7 +53,10 @@ function useActiveSection(): string | null {
   return active;
 }
 
-export function TopBar({ now, tone, onSearch, onOpenSeasonIntel, onOpenAlerts, alertsOn, canInstall, onInstall }: TopBarProps) {
+export function TopBar({ now, tone, onSearch, onOpenSeasonIntel, onOpenAlerts, alertsOn, canInstall, onInstall, page = "home" }: TopBarProps) {
+  const onHome = page === "home";
+  const sectionHref = (id: string) => (onHome ? `#${id}` : `${siteUrl("./")}#${id}`);
+  const liveHref = siteUrl("live-events/");
   const [moreOpen, setMoreOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const moreRef = useRef<HTMLDivElement>(null);
@@ -88,7 +95,7 @@ export function TopBar({ now, tone, onSearch, onOpenSeasonIntel, onOpenAlerts, a
   return (
     <header className="topbar">
       <div className="topbar__inner">
-        <a className="brand" href="#top" aria-label="Fortnite Pocket Event Tracker — back to top">
+        <a className="brand" href={onHome ? "#top" : siteUrl("./")} aria-label={onHome ? "Fortnite Pocket Event Tracker — back to top" : "Fortnite Pocket Event Tracker — home"}>
           <svg className="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
             <rect x="2" y="2" width="28" height="28" rx="8" fill="url(#brand-gradient)" />
             <path d="M16 8v8l5 3" stroke="#05060a" strokeWidth="3" strokeLinecap="round" fill="none" />
@@ -106,10 +113,13 @@ export function TopBar({ now, tone, onSearch, onOpenSeasonIntel, onOpenAlerts, a
 
         <nav className="topbar__nav" aria-label="Sections">
           {SECTIONS.map((s) => (
-            <a key={s.id} href={`#${s.id}`} aria-current={active === s.id ? "true" : undefined}>
+            <a key={s.id} href={sectionHref(s.id)} aria-current={onHome && active === s.id ? "true" : undefined}>
               {s.label}
             </a>
           ))}
+          <a href={liveHref} aria-current={page === "live-events" ? "page" : undefined}>
+            Live Events
+          </a>
           <div className="more" ref={moreRef}>
             <button type="button" className="more__button" aria-expanded={moreOpen} aria-haspopup="true" onClick={() => setMoreOpen((v) => !v)}>
               More <ChevronDown />
@@ -120,7 +130,11 @@ export function TopBar({ now, tone, onSearch, onOpenSeasonIntel, onOpenAlerts, a
                   Season intel &amp; map changes
                 </button>
                 {EXTERNAL.map((l) => (
-                  <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" onClick={() => setMoreOpen(false)}>
+                  <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" onClick={() => {
+                      track("outbound", { kind: l.kind });
+                      setMoreOpen(false);
+                    }}
+                  >
                     {l.label} ↗
                   </a>
                 ))}
@@ -170,10 +184,13 @@ export function TopBar({ now, tone, onSearch, onOpenSeasonIntel, onOpenAlerts, a
               </div>
               <nav aria-label="All sections">
                 {SECTIONS.map((s) => (
-                  <a key={s.id} href={`#${s.id}`} onClick={() => setMenuOpen(false)}>
+                  <a key={s.id} href={sectionHref(s.id)} onClick={() => setMenuOpen(false)}>
                     {s.label}
                   </a>
                 ))}
+                <a href={liveHref} aria-current={page === "live-events" ? "page" : undefined} onClick={() => setMenuOpen(false)}>
+                  Live Events &amp; Timeline
+                </a>
                 <button type="button" onClick={openSeasonIntel}>
                   Season intel &amp; map changes
                 </button>
@@ -209,7 +226,7 @@ export function TopBar({ now, tone, onSearch, onOpenSeasonIntel, onOpenAlerts, a
               </nav>
               <div className="menu-sheet__external">
                 {EXTERNAL.map((l) => (
-                  <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer">
+                  <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" onClick={() => track("outbound", { kind: l.kind })}>
                     {l.label} ↗
                   </a>
                 ))}

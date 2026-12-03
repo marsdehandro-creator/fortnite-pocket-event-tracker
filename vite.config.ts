@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { build as esbuild } from "esbuild";
 import { defineConfig, loadEnv, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
@@ -21,6 +22,7 @@ function seoFiles(siteUrl: string): Plugin {
           `<?xml version="1.0" encoding="UTF-8"?>\n` +
           `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
           `  <url><loc>${siteUrl}</loc><lastmod>${lastmod}</lastmod><changefreq>daily</changefreq></url>\n` +
+          `  <url><loc>${siteUrl}live-events/</loc><lastmod>${lastmod}</lastmod><changefreq>daily</changefreq></url>\n` +
           `</urlset>\n`,
       });
     },
@@ -78,6 +80,15 @@ export default defineConfig(({ mode }) => {
     // Relative base keeps the build working at any GitHub Pages path (repo renames included).
     base: "./",
     plugins: [react(), seoFiles(siteUrl), serviceWorker()],
+    // Two pages: the dashboard (index.html) and the Live Events & Chapter Timeline page (live-events/).
+    build: {
+      rollupOptions: {
+        input: {
+          main: fileURLToPath(new URL("./index.html", import.meta.url)),
+          liveEvents: fileURLToPath(new URL("./live-events/index.html", import.meta.url)),
+        },
+      },
+    },
     test: {
       environment: "node",
     },

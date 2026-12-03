@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { track } from "../analytics/track";
 import type { UpdateEvent, UpdateStatus } from "../types/events";
 import { formatClock, formatDuration, getElapsedMs, getProgress } from "../utils/countdown";
 import { UPDATE_KIND_LABEL, UPDATE_STATUS_LABEL } from "../utils/labels";
@@ -125,7 +126,10 @@ export function UpdatesPanel({ updates, now, focus }: { updates: UpdateEvent[]; 
       title="Latest Updates & Downtime"
       expandLabel={ranked.length > COLLAPSED_ROWS ? "View all updates" : undefined}
       expanded={expanded}
-      onToggleExpanded={() => setExpanded((v) => !v)}
+      onToggleExpanded={() => {
+        if (!expanded) track("view_all", { panel: "updates" });
+        setExpanded((v) => !v);
+      }}
     >
       {visible.length ? (
         <div className="rows">
@@ -136,7 +140,10 @@ export function UpdatesPanel({ updates, now, focus }: { updates: UpdateEvent[]; 
               status={status}
               now={now}
               open={openId === update.id}
-              onToggle={() => setOpenId((cur) => (cur === update.id ? null : update.id))}
+              onToggle={() => {
+                if (openId !== update.id) track("panel_open", { panel: "updates" });
+                setOpenId((cur) => (cur === update.id ? null : update.id));
+              }}
             />
           ))}
         </div>

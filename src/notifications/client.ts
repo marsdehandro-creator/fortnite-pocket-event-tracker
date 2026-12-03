@@ -1,4 +1,5 @@
 import { isIOS, isStandalone } from "../pwa/platform";
+import { siteUrl } from "../utils/siteUrl";
 import type { AlertNotification } from "./plan";
 import { ALERT_SYNC_TAG } from "./runner";
 
@@ -38,7 +39,7 @@ const periodicSyncOf = (reg: ServiceWorkerRegistration) => (reg as ServiceWorker
 export async function registerServiceWorker(): Promise<ServiceWorkerRegistration | null> {
   if (!("serviceWorker" in navigator)) return null;
   try {
-    return await navigator.serviceWorker.register(new URL("sw.js", document.baseURI).href, { scope: "./" });
+    return await navigator.serviceWorker.register(siteUrl("sw.js"), { scope: siteUrl("./") });
   } catch {
     return null;
   }
@@ -72,8 +73,8 @@ export async function disableBackgroundChecks() {
 
 /** Shows an alert from the page. Android requires going through the service worker; elsewhere a plain Notification works too. */
 export async function showFromPage(n: AlertNotification): Promise<void> {
-  const url = new URL(n.url, document.baseURI).href;
-  const icon = new URL("icon-512.png", document.baseURI).href;
+  const url = siteUrl(n.url);
+  const icon = siteUrl("icon-512.png");
   const reg = await navigator.serviceWorker?.getRegistration().catch(() => undefined);
   if (reg) {
     await reg.showNotification(n.title, { body: n.body, tag: n.tag, icon, data: { url } });

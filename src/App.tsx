@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { dataAgeBucket } from "./analytics/events";
+import { track, trackOnce } from "./analytics/track";
 import { BackgroundArt } from "./components/BackgroundArt";
 import { DiscoveriesPanel } from "./components/DiscoveriesPanel";
 import { EventsPanel } from "./components/EventsPanel";
@@ -39,7 +41,10 @@ export function App() {
   const installMode = useInstallMode();
   const install = useCallback(() => {
     if (installMode === "prompt") void promptInstall();
-    else if (installMode === "ios") setInstallOpen(true);
+    else if (installMode === "ios") {
+      track("install_click", { mode: "ios" });
+      setInstallOpen(true);
+    }
   }, [installMode]);
   const alerts = useAlerts(tournaments.events, data.updates);
   const [seasonIntelOpen, setSeasonIntelOpen] = useState(false);
@@ -67,15 +72,26 @@ export function App() {
     const updateId = params.get("update");
     if (eventId && !tournaments.events.some((e) => e.id === eventId) && tournaments.status === "loading") return;
     deepLinked.current = true;
+    const intel = params.get("intel") === "1"; // "Season intel" from another page (e.g. Live Events)
     if (eventId) requestFocus("event", eventId);
     else if (updateId) requestFocus("update", updateId);
-    if (eventId || updateId) {
+    else if (intel) openSeasonIntel();
+    if (eventId || updateId || intel) {
       params.delete("event");
       params.delete("update");
+      params.delete("intel");
+      params.delete("src");
       const query = params.toString();
       window.history.replaceState(null, "", `${window.location.pathname}${query ? `?${query}` : ""}${window.location.hash}`);
     }
-  }, [tournaments.events, tournaments.status, requestFocus]);
+  }, [tournaments.events, tournaments.status, requestFocus, openSeasonIntel]);
+
+  // Analytics: how fresh the tournament data was when shown, and whether it failed to load.
+  useEffect(() => {
+    if (tournaments.status === "error") trackOnce("data_error", "data_error", { source: "tournaments" });
+    const bucket = tournaments.status === "ready" ? dataAgeBucket(tournaments.updatedAt ?? undefined, Date.now()) : null;
+    if (bucket) trackOnce("data_age", "data_age", { bucket });
+  }, [tournaments.status, tournaments.updatedAt]);
 
   // "/" opens search from anywhere (unless already typing).
   useEffect(() => {
@@ -100,7 +116,10 @@ export function App() {
         tone={tone}
         onSearch={() => setSearchOpen(true)}
         onOpenSeasonIntel={openSeasonIntel}
-        onOpenAlerts={() => setAlertsOpen(true)}
+        onOpenAlerts={() => {
+          track("alerts_open", {});
+          setAlertsOpen(true);
+        }}
         alertsOn={alerts.prefs.enabled && alerts.permission === "granted"}
         canInstall={installMode !== null}
         onInstall={install}
@@ -111,7 +130,10 @@ export function App() {
           data={data}
           live={live}
           seasonIntelOpen={seasonIntelOpen}
-          onToggleSeasonIntel={() => setSeasonIntelOpen((v) => !v)}
+          onToggleSeasonIntel={() => {
+            if (!seasonIntelOpen) track("panel_open", { panel: "season_intel" });
+            setSeasonIntelOpen((v) => !v);
+          }}
           onFocus={requestFocus}
         />
         {seasonIntelOpen && <SeasonIntel now={now} data={data} focus={focus} />}

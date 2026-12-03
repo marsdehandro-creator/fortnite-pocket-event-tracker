@@ -1,4 +1,5 @@
 import type { CompetitiveEvent, SyncLog } from "../types/events";
+import { siteUrl } from "../utils/siteUrl";
 import { isCompetitiveEvent, isSyncLog, sanitizeList } from "../utils/validate";
 
 /**
@@ -13,7 +14,8 @@ export interface TournamentData {
   log: SyncLog | null;
 }
 
-const url = (file: string) => `${import.meta.env.BASE_URL}data/${file}`;
+// From the site root, so nested pages (live-events/) load the same files.
+const url = (file: string) => siteUrl(`data/${file}`);
 
 async function getJson(file: string, signal?: AbortSignal): Promise<unknown> {
   // no-cache: revalidate with the server so a fresh deploy shows up immediately (still uses ETags)
