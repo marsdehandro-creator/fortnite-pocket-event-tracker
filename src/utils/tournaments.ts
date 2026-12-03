@@ -25,7 +25,8 @@ export const TOURNAMENT_CATEGORY_LABEL: Record<TournamentCategory, string> = {
 const CATEGORY_RULES: [TournamentCategory, RegExp][] = [
   ["fncs", /\bfncs\b|championship series/i],
   ["invitational", /invitational|\binvite\b|\blan\b|global championship/i],
-  ["skin-cup", /\bskin\b|outfit|icon ?cup|emote cup|\bog cup\b|reward cup/i],
+  // Epic's "ShopCup" = cups that award Item Shop cosmetics (e.g. the Scott Pilgrim Cup).
+  ["skin-cup", /\bskin\b|outfit|\bshop ?cup\b|icon ?cup|emote cup|\bog cup\b|reward cup/i], // \b keeps "WorkshopCup" out
   ["community", /community|creator|charity|\bfan\b|partner/i],
   ["cash-cup", /cash|victory ?cup|prize cup/i],
 ];

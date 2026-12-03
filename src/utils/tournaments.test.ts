@@ -33,6 +33,8 @@ describe("tournament classification (filter buckets, never exclusion)", () => {
 
   it("uses Epic's raw type too", () => {
     expect(classifyTournament(ev({ name: "Weekly Event", type: "weekly-event", epicType: "CashCup" }))).toBe("cash-cup");
+    expect(classifyTournament(ev({ name: "Scott Pilgrim Cup", type: "shop-cup", epicType: "ShopCup" }))).toBe("skin-cup");
+    expect(classifyTournament(ev({ name: "Mobile Test Cup", type: "workshop-cup", epicType: "WorkshopCup" }))).toBe("other");
   });
 
   it("treats an explicit invite-only description as invitational, but ignores loose prize wording", () => {

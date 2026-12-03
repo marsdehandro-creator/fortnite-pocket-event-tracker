@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { CompetitiveEvent, SyncLog, SyncRun } from "../types/events";
-import { deriveType, detectFormat, epicEventId, normalizeEpicWindow, normalizeEventName, parseRequirements, toSastIso, toTypeSlug, type RawEpicWindow } from "./epic";
+import { backfillFromGroups, deriveType, detectFormat, epicEventId, groupsFromStored, normalizeEpicWindow, normalizeEventName, parseRequirements, toSastIso, toTypeSlug, type RawEpicWindow } from "./epic";
 import { fuzzyKey, mergeTournaments } from "./merge";
 import { appendRun, isSyncDue } from "./syncLog";
 
@@ -213,5 +213,59 @@ describe("details captured earlier survive a lighter re-sync", () => {
     const next = mergeTournaments({ current: first, archive: [], coveredRegions: ["EU"], now, incoming: [event("a")] });
     expect(next.current[0]).toMatchObject({ description: "Cash prize", rulesUrl: "https://x/rules", imageUrl: "https://x/i.jpg" });
     expect(next.counts.unchanged).toBe(1);
+  });
+});
+
+describe("details for tournaments read on an earlier run", () => {
+  it("rebuilds event-page details from stored sessions, so new sessions match the old ones", () => {
+    const first = normalizeEpicWindow(raw(), group);
+    if (!first.ok) throw new Error("fixture");
+    const stored = groupsFromStored([first.event]);
+    // A brand-new session of the same tournament arrives without an event-page capture this time.
+    const next = normalizeEpicWindow(raw({ windowId: "S43_TriosCashCup_Event2_EU", beginTime: "2026-11-14T14:00:00Z", endTime: "2026-11-14T17:00:00Z" }), stored[first.event.groupId!]);
+    expect(next.ok).toBe(true);
+    if (!next.ok) return;
+    expect(next.event).toMatchObject({
+      type: first.event.type,
+      epicType: first.event.epicType,
+      description: first.event.description,
+      format: first.event.format,
+    });
+    expect(next.event.imageUrl).toBe(first.event.imageUrl);
+    expect(next.event.requirements.minAccountLevel).toBe(first.event.requirements.minAccountLevel);
+    expect(next.event.requirements.other).toEqual(first.event.requirements.other);
+  });
+
+  it("skips groups with nothing worth reusing", () => {
+    const bare = normalizeEpicWindow(raw({ groupId: "S44_Bare", windowId: "S44_Bare_EU" }), undefined);
+    if (!bare.ok) throw new Error("fixture");
+    expect(groupsFromStored([bare.event])).toEqual({});
+  });
+});
+
+describe("backfilling stored sessions", () => {
+  it("gives older sessions of a tournament its known details and Epic's type", () => {
+    const full = normalizeEpicWindow(raw(), group);
+    // the same tournament, stored before its event page was read: no description, name-derived type
+    const bare = normalizeEpicWindow(raw({ windowId: "S43_TriosCashCup_Event9_EU" }), undefined);
+    if (!full.ok || !bare.ok) throw new Error("fixture");
+    const { events, filled } = backfillFromGroups([bare.event], groupsFromStored([full.event]));
+    expect(filled).toBe(1);
+    expect(events[0]).toMatchObject({ type: full.event.type, epicType: "CashCup", description: full.event.description });
+    // nothing to fill → untouched, same object
+    const again = backfillFromGroups([full.event], groupsFromStored([full.event]));
+    expect(again.filled).toBe(0);
+    expect(again.events[0]).toBe(full.event);
+  });
+});
+
+describe("type consistency", () => {
+  it("re-derives a stored type that disagrees with Epic's own type", () => {
+    const full = normalizeEpicWindow(raw(), group);
+    if (!full.ok) throw new Error("fixture");
+    const drifted = { ...full.event, type: "trios-cash-cup-thing" };
+    const { events, filled } = backfillFromGroups([drifted], {});
+    expect(filled).toBe(1);
+    expect(events[0].type).toBe(full.event.type);
   });
 });

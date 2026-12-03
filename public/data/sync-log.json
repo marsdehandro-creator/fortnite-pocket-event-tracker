@@ -1,7 +1,37 @@
 {
-  "lastAttemptAt": "2026-11-11T21:10:58+02:00",
-  "lastSuccessAt": "2026-11-11T21:10:58+02:00",
+  "lastAttemptAt": "2026-12-04T00:10:53+02:00",
+  "lastSuccessAt": "2026-12-04T00:10:53+02:00",
   "runs": [
+    {
+      "startedAt": "2026-12-04T00:10:53+02:00",
+      "finishedAt": "2026-12-04T00:10:53+02:00",
+      "status": "success",
+      "source": "epic-schedule (browser)",
+      "regions": [
+        "EU",
+        "ME",
+        "NAE",
+        "NAW",
+        "NAC",
+        "BR",
+        "ASIA",
+        "OCE"
+      ],
+      "discovered": 144,
+      "added": 77,
+      "updated": 35,
+      "unchanged": 32,
+      "rescheduled": 8,
+      "cancelled": 0,
+      "restored": 0,
+      "archived": 0,
+      "rejected": 0,
+      "errors": [],
+      "warnings": [
+        "filled missing details on 90 stored sessions from their tournament",
+        "merged 31 duplicate sightings of the same event across region pages"
+      ]
+    },
     {
       "startedAt": "2026-11-11T21:10:58+02:00",
       "finishedAt": "2026-11-11T21:10:58+02:00",

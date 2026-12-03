@@ -39,6 +39,8 @@ export interface RawEpicGroup {
   rulesHref?: string;
   image?: string;
   isLan?: boolean;
+  /** Known team format (used when details are rebuilt from stored records, which have no playlist id). */
+  format?: TeamFormat;
 }
 
 export interface RawRegionCapture {
@@ -174,7 +176,7 @@ export function normalizeEpicWindow(w: RawEpicWindow, group: RawEpicGroup | unde
     type: deriveType(name, group?.tournamentType),
     region,
     mode: detectMode(w, group),
-    format: detectFormat(group?.playlistId, w.tournamentName, name),
+    format: group?.format ?? detectFormat(group?.playlistId, w.tournamentName, name),
     round: w.roundName?.trim() || undefined,
     startsAt,
     endsAt,
@@ -200,4 +202,66 @@ export function normalizeEpicWindow(w: RawEpicWindow, group: RawEpicGroup | unde
   // drop undefined keys so stored JSON stays tidy and comparisons are stable
   const clean = JSON.parse(JSON.stringify(event)) as CompetitiveEvent;
   return isCompetitiveEvent(clean) ? { ok: true, event: clean } : { ok: false, error: `${w.windowId}: failed validation after normalising` };
+}
+
+const PC_FEATURES = ["SecureBoot", "CryptoProcessor", "IOMMU"];
+
+/**
+ * Event-page details rebuilt from records already stored, so a tournament only needs its page read once.
+ * Without this, NEW sessions of a known tournament would arrive without a description and with a name-derived
+ * type that differs from the tournament's other sessions. The record with the most detail wins per group.
+ */
+export function groupsFromStored(events: CompetitiveEvent[]): Record<string, RawEpicGroup> {
+  const out: Record<string, RawEpicGroup> = {};
+  const score = (e: CompetitiveEvent) => (e.description ? 4 : 0) + (e.epicType ? 2 : 0) + (e.requirements.minAccountLevel !== undefined ? 1 : 0);
+  const best = new Map<string, CompetitiveEvent>();
+  for (const e of events) {
+    if (!e.groupId) continue;
+    const cur = best.get(e.groupId);
+    if (!cur || score(e) > score(cur)) best.set(e.groupId, e);
+  }
+  for (const [groupId, e] of best) {
+    if (!score(e)) continue; // nothing worth reusing
+    out[groupId] = {
+      groupId,
+      eventName: e.name,
+      mode: e.mode,
+      tournamentType: e.epicType,
+      description: e.description,
+      minimumAccountLevel: e.requirements.minAccountLevel,
+      systemFeatures: e.requirements.other?.some((x) => x.startsWith("PC:")) ? PC_FEATURES : undefined,
+      rulesHref: e.rulesUrl,
+      image: e.imageUrl,
+      isLan: e.tags?.includes("LAN") || undefined,
+      format: e.format,
+    };
+  }
+  return out;
+}
+
+/**
+ * Fills gaps in STORED sessions from the best-known details of the same tournament (description, Epic's type —
+ * which also corrects a name-derived type —, account level, image, rules link). Keeps one tournament under one type.
+ */
+export function backfillFromGroups(events: CompetitiveEvent[], groups: Record<string, RawEpicGroup>): { events: CompetitiveEvent[]; filled: number } {
+  let filled = 0;
+  const out = events.map((e) => {
+    const g: RawEpicGroup = (e.groupId && groups[e.groupId]) || { groupId: e.groupId ?? "" };
+    const patch: Partial<CompetitiveEvent> = {};
+    if (!e.description && g.description) patch.description = g.description.trim();
+    if (!e.epicType && g.tournamentType) {
+      patch.epicType = g.tournamentType;
+      patch.type = deriveType(e.name, g.tournamentType);
+    }
+    // Consistency: when Epic's type is known, the slug always follows it (an older run may have stored a name-derived one).
+    const epicType = patch.epicType ?? e.epicType;
+    if (epicType && !patch.type && e.type !== deriveType(e.name, epicType)) patch.type = deriveType(e.name, epicType);
+    if (!e.imageUrl && g.image) patch.imageUrl = g.image;
+    if (!e.rulesUrl && g.rulesHref) patch.rulesUrl = new URL(g.rulesHref, SITE).toString();
+    const needsLevel = e.requirements.minAccountLevel === undefined && g.minimumAccountLevel !== undefined;
+    if (!Object.keys(patch).length && !needsLevel) return e;
+    filled++;
+    return { ...e, ...patch, requirements: needsLevel ? { ...e.requirements, minAccountLevel: g.minimumAccountLevel } : e.requirements };
+  });
+  return { events: out, filled };
 }

@@ -20,7 +20,7 @@ import { existsSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { gunzipSync } from "node:zlib";
 import type { CompetitiveEvent, SyncLog, SyncRun } from "../src/types/events";
-import { normalizeEpicWindow, toSastIso, type RawEpicGroup, type RawRegionCapture, type RawSyncInput } from "../src/ingest/epic";
+import { backfillFromGroups, groupsFromStored, normalizeEpicWindow, toSastIso, type RawEpicGroup, type RawRegionCapture, type RawSyncInput } from "../src/ingest/epic";
 import { mergeTournaments } from "../src/ingest/merge";
 import { appendRun, emptyCounts, isSyncDue } from "../src/ingest/syncLog";
 import { isCompetitiveEvent, isSyncLog, sanitizeList } from "../src/utils/validate";
@@ -146,6 +146,17 @@ function sync(inputFile: string) {
     source = input.source || source;
     if (!input.regions || typeof input.regions !== "object") throw new Error("capture has no regions");
 
+    // Details for tournaments read on an earlier run (fresh event-page captures always win).
+    const stored = groupsFromStored([...loadEvents(FILES.archive), ...loadEvents(FILES.current)]);
+    const groupFor = (id: string) => input.groups?.[id] ?? stored[id];
+    // Fresh captures beat stored details; stored sessions missing details get them from their tournament.
+    const known = { ...stored, ...(input.groups ?? {}) };
+    const cur = backfillFromGroups(loadEvents(FILES.current), known);
+    const arc = backfillFromGroups(loadEvents(FILES.archive), known);
+    const current = cur.events;
+    const archive = arc.events;
+    if (cur.filled + arc.filled) warnings.push(`filled missing details on ${cur.filled + arc.filled} stored sessions from their tournament`);
+
     const incoming: CompetitiveEvent[] = [];
     let rejected = 0;
     const coveredRegions: string[] = [];
@@ -161,23 +172,23 @@ function sync(inputFile: string) {
         coveredRegions.push(region);
       }
       for (const w of capture.windows) {
-        const r = normalizeEpicWindow({ ...w, region: w.region || region }, input.groups?.[w.groupId]);
+        const r = normalizeEpicWindow({ ...w, region: w.region || region }, groupFor(w.groupId));
         if (r.ok) incoming.push(r.event);
         else {
           rejected++;
           warnings.push(`rejected ${r.error}`);
         }
       }
-      if (capture.windows.some((w) => !input.groups?.[w.groupId])) {
-        const missing = [...new Set(capture.windows.filter((w) => !input.groups?.[w.groupId]).map((w) => w.groupId))];
+      if (capture.windows.some((w) => !groupFor(w.groupId))) {
+        const missing = [...new Set(capture.windows.filter((w) => !groupFor(w.groupId)).map((w) => w.groupId))];
         warnings.push(`${region}: no event-page details for ${missing.join(", ")} (shown without description)`);
       }
     }
     if (!incoming.length && !coveredRegions.length) throw new Error(errors.join("; ") || "capture contained no usable events");
 
     const result = mergeTournaments({
-      current: loadEvents(FILES.current),
-      archive: loadEvents(FILES.archive),
+      current,
+      archive,
       incoming,
       coveredRegions,
       now: new Date(),
