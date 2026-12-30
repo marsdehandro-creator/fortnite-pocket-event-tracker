@@ -1,6 +1,140 @@
 {
-  "updatedAt": "2026-11-11T20:45:00+02:00",
+  "updatedAt": "2026-12-30T11:30:00+02:00",
   "items": [
+    {
+      "id": "post-malone-boss",
+      "title": "Post Malone boss (Winterfest)",
+      "summary": "Since v44.10 on 17 December, Post Malone is a boss on Barrier Bay. He fights with Boogie Bombs.",
+      "mapArea": "Barrier Bay (his stage moves between matches)",
+      "category": "npc-spawn",
+      "rarity": "epic",
+      "seasonId": "infinite-s1",
+      "addedAt": "2026-12-30T11:30:00+02:00",
+      "status": "active",
+      "confidence": "reported",
+      "sourceUrl": "https://beebom.com/fortnite-winterfest-2026-update-44-10-patch-notes/",
+      "details": "Guides say his stage isn't always in the same place, so check the map at the start of the match. One guide says he doesn't drop a medallion or keycard. His full loot drop isn't confirmed yet.",
+      "featured": true
+    },
+    {
+      "id": "joey-caliente-boss",
+      "title": "Joey Caliente boss at Flaming Fields",
+      "summary": "Joey Caliente roams the Flaming Fields farm. Beat him for the Epic Last Gasp Pistol, Chili Chug Splashes and Crash Pads Jr.",
+      "mapArea": "Flaming Fields, far west",
+      "category": "npc-spawn",
+      "rarity": "epic",
+      "seasonId": "infinite-s1",
+      "addedAt": "2026-12-30T11:30:00+02:00",
+      "status": "active",
+      "confidence": "reported",
+      "sourceUrl": "https://beebom.com/how-to-defeat-joey-caliente-boss-fortnite/",
+      "details": "Guides report three possible spawn spots around the farm (one source names the Liquid Regret Farms area), and he moves during the match. The fight is optional.",
+      "poiId": "flaming-fields",
+      "lootRating": 4
+    },
+    {
+      "id": "wall-warden-brite-bomber",
+      "title": "Wall Warden Brite Bomber at Pitcher's Pit",
+      "summary": "Guides report Wall Warden Brite Bomber as a boss guarding the sunken baseball field at Pitcher's Pit.",
+      "mapArea": "Pitcher's Pit, south-east",
+      "category": "npc-spawn",
+      "rarity": "rare",
+      "seasonId": "infinite-s1",
+      "addedAt": "2026-12-30T11:30:00+02:00",
+      "status": "active",
+      "confidence": "reported",
+      "sourceUrl": "https://www.theclick.gg/fortnite-infinite-boss-locations/",
+      "poiId": "pitchers-pit",
+      "details": "Her drop isn't confirmed by a reliable source yet. An Infinity Vault sits just east of the field."
+    },
+    {
+      "id": "wall-warden-peely",
+      "title": "Wall Warden Peely at Peely's Point",
+      "summary": "Guides report Wall Warden Peely as a boss at Peely's Point, north of centre.",
+      "mapArea": "Peely's Point, north of centre",
+      "category": "npc-spawn",
+      "rarity": "rare",
+      "seasonId": "infinite-s1",
+      "addedAt": "2026-12-30T11:30:00+02:00",
+      "status": "active",
+      "confidence": "reported",
+      "sourceUrl": "https://www.theclick.gg/fortnite-infinite-boss-locations/",
+      "poiId": "peelys-point",
+      "details": "Epic hasn't confirmed this boss in its notes, and guides disagree on how many bosses the season has. His drop isn't confirmed yet."
+    },
+    {
+      "id": "infinity-vaults",
+      "title": "Six Infinity Vaults",
+      "summary": "Six vaults with Infinite-tier weapons open only when an Infinite (a player on a win streak) lands in your match. There are no Vault Keys this season.",
+      "mapArea": "Weeping Waters (north), Ruins Reef (south), Wallside Watch (north-west), Flaming Fields (east), Pitcher's Pit (east), Bluebell Bluffs (centre)",
+      "category": "hidden-chest-area",
+      "rarity": "legendary",
+      "seasonId": "infinite-s1",
+      "addedAt": "2026-12-30T11:30:00+02:00",
+      "status": "active",
+      "confidence": "reported",
+      "sourceUrl": "https://timesaver.gg/blog/fortnite-infinite-map",
+      "lootRating": 5,
+      "details": "When an Infinite is marked in your match, head for the nearest vault. Locked chests open at the same time. A non-Infinite can carry one Infinite weapon; carrying two needs the Fin Sprite at max level and an active Run. Since v44.10, higher-tier loot also turns up in regular chests before an invasion."
+    },
+    {
+      "id": "mjolnir-crater",
+      "title": "Mjolnir in the golden crater",
+      "summary": "Mjolnir sits in a golden crater between Hungry Heights and Rifted Relics. Only an Infinite can lift it.",
+      "mapArea": "Golden crater south of the stepped temple between Hungry Heights and Rifted Relics",
+      "category": "secret-location",
+      "rarity": "legendary",
+      "seasonId": "infinite-s1",
+      "addedAt": "2026-12-30T11:30:00+02:00",
+      "status": "active",
+      "confidence": "reported",
+      "sourceUrl": "https://timesaver.gg/blog/fortnite-infinite-map",
+      "lootRating": 5,
+      "details": "Epic sealed it until a player reached 22 wins in a row as an Infinite; timesaver.gg reports the seal broke on 6 December. You need an active Run to pick it up."
+    },
+    {
+      "id": "burdies-suspicious-burds",
+      "title": "Flush the Suspicious Burds at Burdies",
+      "summary": "Pick up the two Suspicious Burds at Burdies and flush them in the first-floor toilets for loot similar to a Rare Chest.",
+      "mapArea": "Burdies, east by the lake",
+      "category": "easter-egg",
+      "rarity": "rare",
+      "seasonId": "infinite-s1",
+      "addedAt": "2026-12-30T11:30:00+02:00",
+      "status": "active",
+      "confidence": "reported",
+      "sourceUrl": "https://timesaver.gg/blog/fortnite-infinite-map",
+      "poiId": "burdies",
+      "lootRating": 3
+    },
+    {
+      "id": "infinite-ruins",
+      "title": "Eight Infinite Ruins",
+      "summary": "Eight ruin sites across the middle of the island change when an Infinite arrives. Epic hasn't explained what they do.",
+      "mapArea": "Middle band of the island (eight sites)",
+      "category": "secret-location",
+      "rarity": "rare",
+      "seasonId": "infinite-s1",
+      "addedAt": "2026-12-30T11:30:00+02:00",
+      "status": "active",
+      "confidence": "reported",
+      "sourceUrl": "https://timesaver.gg/blog/fortnite-infinite-map",
+      "details": "Output Lag reports the name next to a sealed Infinite Tower door. Epic's notes mention Infinite Towers, but the map data doesn't label any yet."
+    },
+    {
+      "id": "the-wall",
+      "title": "The sealed Wall",
+      "summary": "A giant Wall closes off Barrier Bay's east side. Epic says what lies beyond is a mystery \"for now\".",
+      "mapArea": "East edge of the island",
+      "category": "secret-location",
+      "rarity": "epic",
+      "seasonId": "infinite-s1",
+      "addedAt": "2026-12-30T11:30:00+02:00",
+      "status": "active",
+      "confidence": "official",
+      "sourceUrl": "https://timesaver.gg/blog/fortnite-infinite-map",
+      "details": "Nothing opens the Wall in v44.00 or v44.10. Wallside Watch, Slurp Station and Burdies sit right against it."
+    },
     {
       "id": "asap-rocky-boss",
       "title": "A$AP Rocky boss on The $.$. Rocky",
@@ -13,9 +147,11 @@
       "lootRating": 5,
       "seasonId": "c7-treasure-hunters",
       "addedAt": "2026-11-01T12:45:00+02:00",
-      "status": "active",
+      "status": "archived",
       "confidence": "official",
-      "sourceUrl": "https://timesaver.gg/blog/fortnite-treasure-hunters-map"
+      "sourceUrl": "https://timesaver.gg/blog/fortnite-treasure-hunters-map",
+      "archivedAt": "2026-12-30T11:30:00+02:00",
+      "archivedReason": "Crossbones Isle was replaced by Barrier Bay when Infinite Season 1 launched on 6 December 2026 (v44.00)."
     },
     {
       "id": "lil-uzi-boss",
@@ -29,10 +165,11 @@
       "lootRating": 5,
       "seasonId": "c7-treasure-hunters",
       "addedAt": "2026-11-11T20:45:00+02:00",
-      "featured": true,
-      "status": "active",
+      "status": "archived",
       "confidence": "reported",
-      "sourceUrl": "https://games.gg/fortnite/guides/fortnite-how-to-get-lil-uzi-vert-jr-sprite/"
+      "sourceUrl": "https://games.gg/fortnite/guides/fortnite-how-to-get-lil-uzi-vert-jr-sprite/",
+      "archivedAt": "2026-12-30T11:30:00+02:00",
+      "archivedReason": "Crossbones Isle was replaced by Barrier Bay when Infinite Season 1 launched on 6 December 2026 (v44.00)."
     },
     {
       "id": "captain-x-mega-chest",
@@ -44,9 +181,11 @@
       "rarity": "legendary",
       "seasonId": "c7-treasure-hunters",
       "addedAt": "2026-11-01T12:45:00+02:00",
-      "status": "active",
+      "status": "archived",
       "confidence": "official",
-      "sourceUrl": "https://timesaver.gg/blog/fortnite-treasure-hunters-map"
+      "sourceUrl": "https://timesaver.gg/blog/fortnite-treasure-hunters-map",
+      "archivedAt": "2026-12-30T11:30:00+02:00",
+      "archivedReason": "Crossbones Isle was replaced by Barrier Bay when Infinite Season 1 launched on 6 December 2026 (v44.00)."
     },
     {
       "id": "wanted-poster-treasure-maps",
@@ -59,9 +198,11 @@
       "lootRating": 3,
       "seasonId": "c7-treasure-hunters",
       "addedAt": "2026-11-01T12:45:00+02:00",
-      "status": "active",
+      "status": "archived",
       "confidence": "reported",
-      "sourceUrl": "https://games.gg/fortnite/guides/fortnite-all-wanted-poster-locations/"
+      "sourceUrl": "https://games.gg/fortnite/guides/fortnite-all-wanted-poster-locations/",
+      "archivedAt": "2026-12-30T11:30:00+02:00",
+      "archivedReason": "Crossbones Isle was replaced by Barrier Bay when Infinite Season 1 launched on 6 December 2026 (v44.00)."
     },
     {
       "id": "launch-cannons",
@@ -73,9 +214,11 @@
       "rarity": "epic",
       "seasonId": "c7-treasure-hunters",
       "addedAt": "2026-11-01T12:45:00+02:00",
-      "status": "active",
+      "status": "archived",
       "confidence": "official",
-      "sourceUrl": "https://timesaver.gg/blog/fortnite-treasure-hunters-map"
+      "sourceUrl": "https://timesaver.gg/blog/fortnite-treasure-hunters-map",
+      "archivedAt": "2026-12-30T11:30:00+02:00",
+      "archivedReason": "Crossbones Isle was replaced by Barrier Bay when Infinite Season 1 launched on 6 December 2026 (v44.00)."
     },
     {
       "id": "map-fragments",
@@ -89,9 +232,11 @@
       "lootRating": 2,
       "seasonId": "c7-treasure-hunters",
       "addedAt": "2026-11-01T12:45:00+02:00",
-      "status": "active",
+      "status": "archived",
       "confidence": "reported",
-      "sourceUrl": "https://www.destructoid.com/how-to-collect-the-second-map-fragment-in-fortnite-treasure-hunters/"
+      "sourceUrl": "https://www.destructoid.com/how-to-collect-the-second-map-fragment-in-fortnite-treasure-hunters/",
+      "archivedAt": "2026-12-30T11:30:00+02:00",
+      "archivedReason": "Crossbones Isle was replaced by Barrier Bay when Infinite Season 1 launched on 6 December 2026 (v44.00)."
     },
     {
       "id": "choppa-ss-rocky",
@@ -103,9 +248,11 @@
       "rarity": "rare",
       "seasonId": "c7-treasure-hunters",
       "addedAt": "2026-11-01T12:45:00+02:00",
-      "status": "active",
+      "status": "archived",
       "confidence": "reported",
-      "sourceUrl": "https://beebom.com/fortnite-treasure-hunters-mini-season-map-changes-pois/"
+      "sourceUrl": "https://beebom.com/fortnite-treasure-hunters-mini-season-map-changes-pois/",
+      "archivedAt": "2026-12-30T11:30:00+02:00",
+      "archivedReason": "Crossbones Isle was replaced by Barrier Bay when Infinite Season 1 launched on 6 December 2026 (v44.00)."
     },
     {
       "id": "crews-cove",
@@ -116,9 +263,11 @@
       "rarity": "rare",
       "seasonId": "c7-treasure-hunters",
       "addedAt": "2026-11-01T12:45:00+02:00",
-      "status": "active",
+      "status": "archived",
       "confidence": "official",
-      "sourceUrl": "https://timesaver.gg/blog/fortnite-treasure-hunters-map"
+      "sourceUrl": "https://timesaver.gg/blog/fortnite-treasure-hunters-map",
+      "archivedAt": "2026-12-30T11:30:00+02:00",
+      "archivedReason": "Crossbones Isle was replaced by Barrier Bay when Infinite Season 1 launched on 6 December 2026 (v44.00)."
     },
     {
       "id": "purple-ring",
@@ -130,9 +279,11 @@
       "rarity": "rare",
       "seasonId": "c7-treasure-hunters",
       "addedAt": "2026-11-01T12:45:00+02:00",
-      "status": "active",
+      "status": "archived",
       "confidence": "reported",
-      "sourceUrl": "https://timesaver.gg/blog/fortnite-treasure-hunters-map"
+      "sourceUrl": "https://timesaver.gg/blog/fortnite-treasure-hunters-map",
+      "archivedAt": "2026-12-30T11:30:00+02:00",
+      "archivedReason": "Crossbones Isle was replaced by Barrier Bay when Infinite Season 1 launched on 6 December 2026 (v44.00)."
     },
     {
       "id": "frog-statue-puzzle",
@@ -146,9 +297,11 @@
       "lootRating": 4,
       "seasonId": "c7-treasure-hunters",
       "addedAt": "2026-11-03T17:45:00+02:00",
-      "status": "active",
+      "status": "archived",
       "confidence": "reported",
-      "sourceUrl": "https://beebom.com/fortnite-treasure-hunters-puzzle-guide/"
+      "sourceUrl": "https://beebom.com/fortnite-treasure-hunters-puzzle-guide/",
+      "archivedAt": "2026-12-30T11:30:00+02:00",
+      "archivedReason": "Crossbones Isle was replaced by Barrier Bay when Infinite Season 1 launched on 6 December 2026 (v44.00)."
     },
     {
       "id": "waterfall-loot-room",
@@ -161,9 +314,11 @@
       "lootRating": 3,
       "seasonId": "c7-treasure-hunters",
       "addedAt": "2026-11-03T17:45:00+02:00",
-      "status": "active",
+      "status": "archived",
       "confidence": "reported",
-      "sourceUrl": "https://beebom.com/fortnite-treasure-hunters-puzzle-guide/"
+      "sourceUrl": "https://beebom.com/fortnite-treasure-hunters-puzzle-guide/",
+      "archivedAt": "2026-12-30T11:30:00+02:00",
+      "archivedReason": "Crossbones Isle was replaced by Barrier Bay when Infinite Season 1 launched on 6 December 2026 (v44.00)."
     },
     {
       "id": "vault-keys",
@@ -175,10 +330,12 @@
       "rarity": "epic",
       "seasonId": "c7-treasure-hunters",
       "addedAt": "2026-11-03T17:45:00+02:00",
-      "status": "active",
+      "status": "archived",
       "confidence": "reported",
       "sourceUrl": "https://gamerant.com/fortnite-treasure-hunters-vault-locations-key-how-to-get/",
-      "lootRating": 4
+      "lootRating": 4,
+      "archivedAt": "2026-12-30T11:30:00+02:00",
+      "archivedReason": "Crossbones Isle was replaced by Barrier Bay when Infinite Season 1 launched on 6 December 2026 (v44.00)."
     },
     {
       "id": "free-specialists",
@@ -190,9 +347,11 @@
       "rarity": "rare",
       "seasonId": "c7-treasure-hunters",
       "addedAt": "2026-11-03T17:45:00+02:00",
-      "status": "active",
+      "status": "archived",
       "confidence": "reported",
-      "sourceUrl": "https://gamerant.com/fortnite-treasure-hunters-npc-locations/"
+      "sourceUrl": "https://gamerant.com/fortnite-treasure-hunters-npc-locations/",
+      "archivedAt": "2026-12-30T11:30:00+02:00",
+      "archivedReason": "Crossbones Isle was replaced by Barrier Bay when Infinite Season 1 launched on 6 December 2026 (v44.00)."
     },
     {
       "id": "straw-hat-rifts",
@@ -204,9 +363,11 @@
       "rarity": "rare",
       "seasonId": "c7-treasure-hunters",
       "addedAt": "2026-11-03T17:45:00+02:00",
-      "status": "active",
+      "status": "archived",
       "confidence": "reported",
-      "sourceUrl": "https://gamerant.com/fortnite-treasure-hunters-npc-locations/"
+      "sourceUrl": "https://gamerant.com/fortnite-treasure-hunters-npc-locations/",
+      "archivedAt": "2026-12-30T11:30:00+02:00",
+      "archivedReason": "Crossbones Isle was replaced by Barrier Bay when Infinite Season 1 launched on 6 December 2026 (v44.00)."
     },
     {
       "id": "the-chest-buried-treasure",
@@ -220,9 +381,11 @@
       "lootRating": 3,
       "seasonId": "c7-treasure-hunters",
       "addedAt": "2026-11-03T17:45:00+02:00",
-      "status": "active",
+      "status": "archived",
       "confidence": "reported",
-      "sourceUrl": "https://gamerant.com/fortnite-treasure-hunters-best-landing-spots-chests-sprites/"
+      "sourceUrl": "https://gamerant.com/fortnite-treasure-hunters-best-landing-spots-chests-sprites/",
+      "archivedAt": "2026-12-30T11:30:00+02:00",
+      "archivedReason": "Crossbones Isle was replaced by Barrier Bay when Infinite Season 1 launched on 6 December 2026 (v44.00)."
     },
     {
       "id": "cursed-cavern-noon-chests",
@@ -236,9 +399,11 @@
       "lootRating": 4,
       "seasonId": "c7-treasure-hunters",
       "addedAt": "2026-11-05T19:30:00+02:00",
-      "status": "active",
+      "status": "archived",
       "confidence": "reported",
-      "sourceUrl": "https://gamerant.com/fortnite-cursed-cavern-loot-puzzle/"
+      "sourceUrl": "https://gamerant.com/fortnite-cursed-cavern-loot-puzzle/",
+      "archivedAt": "2026-12-30T11:30:00+02:00",
+      "archivedReason": "Crossbones Isle was replaced by Barrier Bay when Infinite Season 1 launched on 6 December 2026 (v44.00)."
     }
   ]
 }

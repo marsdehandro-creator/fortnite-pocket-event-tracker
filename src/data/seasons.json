@@ -1,6 +1,15 @@
 {
-  "updatedAt": "2026-11-11T20:45:00+02:00",
+  "updatedAt": "2026-12-30T11:30:00+02:00",
   "items": [
+    {
+      "id": "infinite-s1",
+      "name": "Infinite Season 1",
+      "tagline": "Fortnite Infinite (replaces numbered chapters)",
+      "mapName": "Barrier Bay",
+      "startsAt": "2026-12-06T02:55:00+02:00",
+      "notes": "Epic dropped chapter numbers after Chapter 7: this season is Fortnite Infinite Season 1. The Battle Pass and outlets give 3 March 2027 as the end date, but Epic hasn't published a time. No source states the lobby size.",
+      "sourceUrl": "https://beebom.com/when-does-fortnite-infinite-season-1-end/"
+    },
     {
       "id": "c7-treasure-hunters",
       "name": "Treasure Hunters",
@@ -8,8 +17,10 @@
       "mapName": "Crossbones Isle",
       "startsAt": "2026-11-01T10:12:00+02:00",
       "playerCount": 80,
-      "notes": "Chapter 7 mini-season (One Piece collab). Weekly content now arrives on Sundays at 9 AM ET (16:00 SAST): week 3 on 15 November, week 4 on 22 November. Ends with the Chapter 7 finale live event on Saturday 5 December; Epic hasn't announced the time yet.",
-      "sourceUrl": "https://timesaver.gg/blog/fortnite-treasure-hunters-map"
+      "notes": "Chapter 7 mini-season (One Piece collab). Ended with the Chapter 7 finale live event \"Out of Time\" on Saturday 5 December at 2 PM ET (21:00 SAST), followed by the v44.00 downtime. The end time is the start of that downtime, worked back from the reported 4 h 18 min duration.",
+      "sourceUrl": "https://timesaver.gg/blog/fortnite-treasure-hunters-map",
+      "endsAt": "2026-12-05T22:37:00+02:00",
+      "endConfidence": "reported"
     }
   ]
 }

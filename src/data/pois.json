@@ -1,20 +1,322 @@
 {
-  "updatedAt": "2026-11-11T20:45:00+02:00",
+  "updatedAt": "2026-12-30T11:30:00+02:00",
   "items": [
+    {
+      "id": "hungry-heights",
+      "name": "Hungry Heights",
+      "seasonId": "infinite-s1",
+      "mapArea": "Centre",
+      "description": "The biggest town on Barrier Bay: tall buildings, an Infinite Gainz gym and a giant statue, right in the middle of the island.",
+      "status": "active",
+      "recommendedTeamSizes": [
+        "duos",
+        "trios",
+        "squads"
+      ],
+      "bestFor": [
+        "casual"
+      ],
+      "confidence": "estimated",
+      "updatedAt": "2026-12-30T11:30:00+02:00",
+      "sourceUrl": "https://www.theclick.gg/fortnite-hungry-heights/",
+      "scores": {
+        "loot": 9,
+        "mobility": 6,
+        "materials": 7,
+        "contestRate": 9,
+        "competitive": 6
+      },
+      "rationale": "Every landing-spot guide puts it first for loot. Chest counts disagree (iGeeks 76, The Click 90, other trackers up to 122), but all rank it top. Being central keeps rotations short, but guides warn it's the most crowded drop. Provisional until competitive drop maps cover the new island.",
+      "chestCount": 90,
+      "highlights": [
+        "76–122 chests (sources differ)",
+        "Infinite Gainz gym",
+        "Character: Thor (per wiki)"
+      ]
+    },
+    {
+      "id": "rifted-relics",
+      "name": "Rifted Relics",
+      "seasonId": "infinite-s1",
+      "mapArea": "East of centre",
+      "description": "A riverside museum of objects from the first seven chapters.",
+      "status": "active",
+      "recommendedTeamSizes": [
+        "solo",
+        "duos",
+        "trios"
+      ],
+      "bestFor": [
+        "ranked",
+        "arena"
+      ],
+      "confidence": "estimated",
+      "updatedAt": "2026-12-30T11:30:00+02:00",
+      "sourceUrl": "https://www.theclick.gg/fortnite-search-five-chests-in-different-matches/",
+      "scores": {
+        "loot": 8,
+        "mobility": 7,
+        "materials": 6,
+        "contestRate": 7,
+        "competitive": 7
+      },
+      "rationale": "Second-highest chest counts in landing guides (The Click 80, another tracker 111). Its spot east of centre on the river gives fast rotations, and the Mjolnir crater sits just south-west. Busy but less crowded than Hungry Heights. Provisional.",
+      "chestCount": 80,
+      "highlights": [
+        "80+ chests",
+        "Fast rotations",
+        "Near the Mjolnir crater"
+      ]
+    },
+    {
+      "id": "weeping-waters",
+      "name": "Weeping Waters",
+      "seasonId": "infinite-s1",
+      "mapArea": "North, blue forest",
+      "description": "Blue trees, temple ruins and a giant carved face. An Infinity Vault sits on its north edge.",
+      "status": "active",
+      "recommendedTeamSizes": [
+        "duos",
+        "trios"
+      ],
+      "bestFor": [
+        "ranked",
+        "casual"
+      ],
+      "confidence": "estimated",
+      "updatedAt": "2026-12-30T11:30:00+02:00",
+      "sourceUrl": "https://www.theclick.gg/fortnite-search-five-chests-in-different-matches/",
+      "scores": {
+        "loot": 7,
+        "mobility": 5,
+        "materials": 7,
+        "contestRate": 6,
+        "competitive": 6
+      },
+      "rationale": "The Click counts 76 chests, and an Infinity Vault sits on the north edge (it opens only when an Infinite is in the match). The forest gives plenty of wood. It sits in the north, away from the centre, so rotations are longer. Provisional.",
+      "chestCount": 76,
+      "highlights": [
+        "~76 chests",
+        "Infinity Vault (north edge)",
+        "Character: Rosie (per wiki)"
+      ]
+    },
+    {
+      "id": "flaming-fields",
+      "name": "Flaming Fields",
+      "seasonId": "infinite-s1",
+      "mapArea": "Far west",
+      "description": "Red barns, silos and chilli fields in the far west. Boss Joey Caliente roams the farm.",
+      "status": "active",
+      "recommendedTeamSizes": [
+        "duos",
+        "trios",
+        "squads"
+      ],
+      "bestFor": [
+        "casual"
+      ],
+      "confidence": "estimated",
+      "updatedAt": "2026-12-30T11:30:00+02:00",
+      "sourceUrl": "https://beebom.com/how-to-defeat-joey-caliente-boss-fortnite/",
+      "scores": {
+        "loot": 8,
+        "mobility": 6,
+        "materials": 7,
+        "contestRate": 7,
+        "competitive": 5
+      },
+      "rationale": "Boss Joey Caliente drops the Epic Last Gasp Pistol, Chili Chug Splashes and Crash Pads Jr. (a way out), and an Infinity Vault sits on the east side of the farm. Barns and silos give good materials. It's on the far western edge, so expect long rotations late in the match. Provisional: no chest count yet.",
+      "highlights": [
+        "Boss: Joey Caliente (Last Gasp Pistol)",
+        "Infinity Vault (east side)",
+        "Crash Pads Jr. from the boss"
+      ]
+    },
+    {
+      "id": "signal-summit",
+      "name": "Signal Summit",
+      "seasonId": "infinite-s1",
+      "mapArea": "Far north, snow",
+      "description": "Satellite dishes and cabins on the snowy peaks at the top of the island. Guides suggest it for a quiet start.",
+      "status": "active",
+      "recommendedTeamSizes": [],
+      "bestFor": [],
+      "confidence": "official",
+      "updatedAt": "2026-12-30T11:30:00+02:00",
+      "sourceUrl": "https://timesaver.gg/blog/fortnite-infinite-map"
+    },
+    {
+      "id": "ripe-retreat",
+      "name": "Ripe Retreat",
+      "seasonId": "infinite-s1",
+      "mapArea": "North-west",
+      "description": "Green hills and a few buildings below the snow line. Guides call it one of the least contested drops, with few chests.",
+      "status": "active",
+      "recommendedTeamSizes": [],
+      "bestFor": [],
+      "confidence": "official",
+      "updatedAt": "2026-12-30T11:30:00+02:00",
+      "sourceUrl": "https://timesaver.gg/blog/fortnite-infinite-map"
+    },
+    {
+      "id": "biters-bay",
+      "name": "Biters Bay",
+      "seasonId": "infinite-s1",
+      "mapArea": "North-west coast",
+      "description": "Small islands, boats and shallow water on the north-west coast.",
+      "status": "active",
+      "recommendedTeamSizes": [],
+      "bestFor": [],
+      "confidence": "official",
+      "updatedAt": "2026-12-30T11:30:00+02:00",
+      "sourceUrl": "https://timesaver.gg/blog/fortnite-infinite-map"
+    },
+    {
+      "id": "slurp-station",
+      "name": "Slurp Station",
+      "seasonId": "infinite-s1",
+      "mapArea": "North-east, by the Wall",
+      "description": "Where the bright blue Slurp streams end, close to the Wall.",
+      "status": "active",
+      "recommendedTeamSizes": [],
+      "bestFor": [],
+      "confidence": "official",
+      "updatedAt": "2026-12-30T11:30:00+02:00",
+      "sourceUrl": "https://timesaver.gg/blog/fortnite-infinite-map",
+      "highlights": [
+        "Character: Vexx (per wiki)"
+      ]
+    },
+    {
+      "id": "ruins-reef",
+      "name": "Ruins Reef",
+      "seasonId": "infinite-s1",
+      "mapArea": "West coast",
+      "description": "A turquoise bay with an island in the middle. An Infinity Vault sits on the south side of the bay.",
+      "status": "active",
+      "recommendedTeamSizes": [],
+      "bestFor": [],
+      "confidence": "official",
+      "updatedAt": "2026-12-30T11:30:00+02:00",
+      "sourceUrl": "https://timesaver.gg/blog/fortnite-infinite-map",
+      "highlights": [
+        "Infinity Vault (south side)"
+      ]
+    },
+    {
+      "id": "peelys-point",
+      "name": "Peely's Point",
+      "seasonId": "infinite-s1",
+      "mapArea": "North of centre",
+      "description": "Banana-roofed jungle huts by a river and waterfall. Guides report Wall Warden Peely as a boss here.",
+      "status": "active",
+      "recommendedTeamSizes": [],
+      "bestFor": [],
+      "confidence": "official",
+      "updatedAt": "2026-12-30T11:30:00+02:00",
+      "sourceUrl": "https://www.theclick.gg/fortnite-infinite-boss-locations/",
+      "highlights": [
+        "Boss: Wall Warden Peely (reported)"
+      ]
+    },
+    {
+      "id": "wallside-watch",
+      "name": "Wallside Watch",
+      "seasonId": "infinite-s1",
+      "mapArea": "East edge",
+      "description": "A town built against the Wall. An Infinity Vault sits in its north-west corner.",
+      "status": "active",
+      "recommendedTeamSizes": [],
+      "bestFor": [],
+      "confidence": "official",
+      "updatedAt": "2026-12-30T11:30:00+02:00",
+      "sourceUrl": "https://timesaver.gg/blog/fortnite-infinite-map",
+      "highlights": [
+        "Infinity Vault (north-west corner)"
+      ]
+    },
+    {
+      "id": "pitchers-pit",
+      "name": "Pitcher's Pit",
+      "seasonId": "infinite-s1",
+      "mapArea": "South-east, autumn forest",
+      "description": "A sunken baseball field among orange trees. Wall Warden Brite Bomber holds it, and an Infinity Vault sits just east of the field.",
+      "status": "active",
+      "recommendedTeamSizes": [],
+      "bestFor": [],
+      "confidence": "official",
+      "updatedAt": "2026-12-30T11:30:00+02:00",
+      "sourceUrl": "https://www.theclick.gg/fortnite-infinite-boss-locations/",
+      "highlights": [
+        "Boss: Wall Warden Brite Bomber (reported)",
+        "Infinity Vault (east of the field)"
+      ]
+    },
+    {
+      "id": "burdies",
+      "name": "Burdies",
+      "seasonId": "infinite-s1",
+      "mapArea": "East, by the lake under the Wall",
+      "description": "A roadside stop by the lake. Flush two Suspicious Burds in its first-floor toilets for Rare Chest-style loot.",
+      "status": "active",
+      "recommendedTeamSizes": [],
+      "bestFor": [],
+      "confidence": "official",
+      "updatedAt": "2026-12-30T11:30:00+02:00",
+      "sourceUrl": "https://timesaver.gg/blog/fortnite-infinite-map",
+      "highlights": [
+        "Suspicious Burds secret",
+        "Character: Sgt. Drake (per wiki)"
+      ]
+    },
+    {
+      "id": "bluebell-bluffs",
+      "name": "Bluebell Bluffs",
+      "seasonId": "infinite-s1",
+      "mapArea": "South coast",
+      "description": "Blue flower fields above the south shore, with an Infinity Vault in the middle. Guides suggest it for a quieter start.",
+      "status": "active",
+      "recommendedTeamSizes": [],
+      "bestFor": [],
+      "confidence": "official",
+      "updatedAt": "2026-12-30T11:30:00+02:00",
+      "sourceUrl": "https://timesaver.gg/blog/fortnite-infinite-map",
+      "highlights": [
+        "Infinity Vault (centre)"
+      ]
+    },
     {
       "id": "ss-rocky",
       "name": "The $.$. Rocky",
       "seasonId": "c7-treasure-hunters",
       "mapArea": "East coast",
       "description": "A$AP Rocky's battleship moored on the shore — home of the season's first boss, with mounted cannons and a Choppa on board.",
-      "status": "active",
-      "scores": { "loot": 9, "mobility": 8, "materials": 5, "contestRate": 9, "competitive": 6 },
+      "status": "removed",
+      "scores": {
+        "loot": 9,
+        "mobility": 8,
+        "materials": 5,
+        "contestRate": 9,
+        "competitive": 6
+      },
       "rationale": "Boss drop plus a Choppa make it the strongest loot and fastest exit on the map, but it will be the hottest drop of launch week — risky in tournaments. A metal ship deck won't give many materials.",
-      "recommendedTeamSizes": ["duos", "trios", "squads"],
-      "bestFor": ["casual"],
-      "highlights": ["Boss: A$AP Rocky (Shock Rocket)", "Supply Specialist: Charlotte-Sensei", "Choppa", "Vault in the cliff"],
+      "recommendedTeamSizes": [
+        "duos",
+        "trios",
+        "squads"
+      ],
+      "bestFor": [
+        "casual"
+      ],
+      "highlights": [
+        "Boss: A$AP Rocky (Shock Rocket)",
+        "Supply Specialist: Charlotte-Sensei",
+        "Choppa",
+        "Vault in the cliff"
+      ],
       "confidence": "estimated",
-      "updatedAt": "2026-11-03T17:45:00+02:00",
+      "updatedAt": "2026-12-30T11:30:00+02:00",
       "sourceUrl": "https://timesaver.gg/blog/fortnite-treasure-hunters-map"
     },
     {
@@ -23,15 +325,32 @@
       "seasonId": "c7-treasure-hunters",
       "mapArea": "South of centre",
       "description": "A dense town on the northern shore of the southern bay, with roads running out in several directions.",
-      "status": "active",
-      "scores": { "loot": 8, "mobility": 8, "materials": 8, "contestRate": 8, "competitive": 7 },
+      "status": "removed",
+      "scores": {
+        "loot": 8,
+        "mobility": 8,
+        "materials": 8,
+        "contestRate": 8,
+        "competitive": 7
+      },
       "rationale": "One chest guide counts 41 chest spawns, and a vault sits in the aqueduct sewers. Luffy and Usopp both give free Rifts, so you can launch toward the next zone straight off the drop. It's central and busy: post-launch guides agree it gets crowded.",
       "chestCount": 41,
-      "recommendedTeamSizes": ["solo", "duos", "trios"],
-      "bestFor": ["ranked", "arena"],
-      "highlights": ["~41 chests", "Free Rifts: Luffy, Usopp", "Vault in the sewers"],
+      "recommendedTeamSizes": [
+        "solo",
+        "duos",
+        "trios"
+      ],
+      "bestFor": [
+        "ranked",
+        "arena"
+      ],
+      "highlights": [
+        "~41 chests",
+        "Free Rifts: Luffy, Usopp",
+        "Vault in the sewers"
+      ],
       "confidence": "reported",
-      "updatedAt": "2026-11-03T17:45:00+02:00",
+      "updatedAt": "2026-12-30T11:30:00+02:00",
       "sourceUrl": "https://techwiser.com/best-landing-spots-fortnite-treasure-hunters/"
     },
     {
@@ -40,15 +359,32 @@
       "seasonId": "c7-treasure-hunters",
       "mapArea": "West of centre",
       "description": "A lantern-lit maze of streets just north of the unexplained purple ring, close to the middle of the island.",
-      "status": "active",
-      "scores": { "loot": 8, "mobility": 7, "materials": 7, "contestRate": 8, "competitive": 7 },
+      "status": "removed",
+      "scores": {
+        "loot": 8,
+        "mobility": 7,
+        "materials": 7,
+        "contestRate": 8,
+        "competitive": 7
+      },
       "rationale": "The highest chest count in post-launch guides (46 to 50+ spawns), plus a vault on the east side and the Frog Statue puzzle just south, which spawns two Rare Chests. Every chest guide puts it first or second, so expect a crowd. Rotations stay short from near the middle.",
       "chestCount": 46,
-      "recommendedTeamSizes": ["duos", "trios", "squads"],
-      "bestFor": ["ranked", "casual"],
-      "highlights": ["46+ chests", "Frog Statue puzzle nearby", "Vault on the east side"],
+      "recommendedTeamSizes": [
+        "duos",
+        "trios",
+        "squads"
+      ],
+      "bestFor": [
+        "ranked",
+        "casual"
+      ],
+      "highlights": [
+        "46+ chests",
+        "Frog Statue puzzle nearby",
+        "Vault on the east side"
+      ],
       "confidence": "reported",
-      "updatedAt": "2026-11-03T17:45:00+02:00",
+      "updatedAt": "2026-12-30T11:30:00+02:00",
       "sourceUrl": "https://gamerant.com/fortnite-treasure-hunters-best-landing-spots-chests-sprites/"
     },
     {
@@ -57,15 +393,30 @@
       "seasonId": "c7-treasure-hunters",
       "mapArea": "West coast island",
       "description": "One Piece's fish-man stronghold: a walled compound with a tiered tower, linked to the mainland by a single bridge.",
-      "status": "active",
-      "scores": { "loot": 8, "mobility": 5, "materials": 6, "contestRate": 5, "competitive": 6 },
+      "status": "removed",
+      "scores": {
+        "loot": 8,
+        "mobility": 5,
+        "materials": 6,
+        "contestRate": 5,
+        "competitive": 6
+      },
       "rationale": "Guides count 39 to 40+ chest spawns packed into a small compound. Zoro's free Rift is a second way out besides the single bridge, so getting trapped is less of a risk. It sits on the western edge, and guides call it a quieter start.",
       "chestCount": 39,
-      "recommendedTeamSizes": ["trios", "squads"],
-      "bestFor": ["casual", "ranked"],
-      "highlights": ["~39 chests", "Free Rift: Zoro"],
+      "recommendedTeamSizes": [
+        "trios",
+        "squads"
+      ],
+      "bestFor": [
+        "casual",
+        "ranked"
+      ],
+      "highlights": [
+        "~39 chests",
+        "Free Rift: Zoro"
+      ],
       "confidence": "reported",
-      "updatedAt": "2026-11-03T17:45:00+02:00",
+      "updatedAt": "2026-12-30T11:30:00+02:00",
       "sourceUrl": "https://gamerant.com/fortnite-treasure-hunters-best-landing-spots-chests-sprites/"
     },
     {
@@ -74,14 +425,30 @@
       "seasonId": "c7-treasure-hunters",
       "mapArea": "Far north-west",
       "description": "A resort on its own island with a duck-shaped yacht, joined by a bridge toward the northern desert. Cap'n Hatsune Miku and Kasane Teto arrive here on 15 November.",
-      "status": "active",
-      "scores": { "loot": 8, "mobility": 4, "materials": 6, "contestRate": 2, "competitive": 6 },
+      "status": "removed",
+      "scores": {
+        "loot": 8,
+        "mobility": 4,
+        "materials": 6,
+        "contestRate": 2,
+        "competitive": 6
+      },
       "rationale": "games.gg counts 47 regular chest spawns plus 6 Rare Chest spawns, the most on the map, and a vault on the west beach, so the loot is far better than first thought. It's isolated in the far north-west, which keeps it a quieter start, but the only way out is a long rotation over a single bridge. More players may land here now that chest guides recommend it.",
-      "recommendedTeamSizes": ["solo", "duos"],
-      "bestFor": ["ranked", "tournament"],
-      "highlights": ["47 chests + 6 Rare Chests", "Vault on the west beach", "Changes on 15 Nov"],
+      "recommendedTeamSizes": [
+        "solo",
+        "duos"
+      ],
+      "bestFor": [
+        "ranked",
+        "tournament"
+      ],
+      "highlights": [
+        "47 chests + 6 Rare Chests",
+        "Vault on the west beach",
+        "Changes on 15 Nov"
+      ],
       "confidence": "reported",
-      "updatedAt": "2026-11-11T20:45:00+02:00",
+      "updatedAt": "2026-12-30T11:30:00+02:00",
       "sourceUrl": "https://games.gg/fortnite/guides/fortnite-all-pirate-treasure-chest-locations/",
       "chestCount": 47
     },
@@ -91,12 +458,14 @@
       "seasonId": "c7-treasure-hunters",
       "mapArea": "West of the northern desert",
       "description": "A cluster of islets west of the northern desert, built around buried treasure: games.gg counts 34 buried chest spawns and 10 regular ones (GameRant: 20+).",
-      "status": "active",
+      "status": "removed",
       "recommendedTeamSizes": [],
       "bestFor": [],
-      "highlights": ["34 buried Treasure Chest spawns"],
+      "highlights": [
+        "34 buried Treasure Chest spawns"
+      ],
       "confidence": "official",
-      "updatedAt": "2026-11-05T19:30:00+02:00",
+      "updatedAt": "2026-12-30T11:30:00+02:00",
       "sourceUrl": "https://timesaver.gg/blog/fortnite-treasure-hunters-map"
     },
     {
@@ -105,11 +474,11 @@
       "seasonId": "c7-treasure-hunters",
       "mapArea": "North-central coast",
       "description": "Where the river meets the northern coast. games.gg counts 26 chest spawns and 4 Rare Chest spawns.",
-      "status": "active",
+      "status": "removed",
       "recommendedTeamSizes": [],
       "bestFor": [],
       "confidence": "official",
-      "updatedAt": "2026-11-05T19:30:00+02:00",
+      "updatedAt": "2026-12-30T11:30:00+02:00",
       "sourceUrl": "https://timesaver.gg/blog/fortnite-treasure-hunters-map",
       "chestCount": 26
     },
@@ -119,15 +488,32 @@
       "seasonId": "c7-treasure-hunters",
       "mapArea": "North-east, desert edge",
       "description": "A walled fort at the edge of the desert in the north-east, east of Loot Lagoon. The in-game label is Fortune's Fort. Since 8 November Lil Uzi Vert holds its west side as a boss. games.gg counts 33 chest spawns and 10 Wanted Poster spawns.",
-      "status": "active",
-      "recommendedTeamSizes": ["duos", "trios", "squads"],
-      "bestFor": ["casual"],
-      "highlights": ["Boss: Lil Uzi Vert (Exotic Lil' SMG)", "33 chests", "Medic Specialist: Kawaii Team Leader", "Map Fragment #2 in the shack to the south-east"],
+      "status": "removed",
+      "recommendedTeamSizes": [
+        "duos",
+        "trios",
+        "squads"
+      ],
+      "bestFor": [
+        "casual"
+      ],
+      "highlights": [
+        "Boss: Lil Uzi Vert (Exotic Lil' SMG)",
+        "33 chests",
+        "Medic Specialist: Kawaii Team Leader",
+        "Map Fragment #2 in the shack to the south-east"
+      ],
       "confidence": "estimated",
-      "updatedAt": "2026-11-11T20:45:00+02:00",
+      "updatedAt": "2026-12-30T11:30:00+02:00",
       "sourceUrl": "https://games.gg/fortnite/guides/fortnite-how-to-get-lil-uzi-vert-jr-sprite/",
       "chestCount": 33,
-      "scores": { "loot": 8, "mobility": 6, "materials": 6, "contestRate": 8, "competitive": 6 },
+      "scores": {
+        "loot": 8,
+        "mobility": 6,
+        "materials": 6,
+        "contestRate": 8,
+        "competitive": 6
+      },
       "rationale": "33 chest spawns plus a boss that drops the Exotic Lil' SMG and a guaranteed Lil' Uzi Vert Jr. Sprite, so the loot is close to The $.$. Rocky's. Guides call it a hot zone since the boss arrived, so expect contested landings. Kawaii Team Leader's free Medic and Rift give a way out. Materials and rotation are provisional until competitive drop maps cover it."
     },
     {
@@ -136,13 +522,18 @@
       "seasonId": "c7-treasure-hunters",
       "mapArea": "Centre-east",
       "description": "A dark crater in the green zone, centre-east, built into a hill. Guides count 25 to 28 chest spawns and call it a relatively safe drop.",
-      "status": "active",
+      "status": "removed",
       "chestCount": 25,
       "recommendedTeamSizes": [],
       "bestFor": [],
-      "highlights": ["25+ chests", "2 Rare Chests at in-game noon", "Vault on the west side", "13 Wanted Poster spawns (most on the map)"],
+      "highlights": [
+        "25+ chests",
+        "2 Rare Chests at in-game noon",
+        "Vault on the west side",
+        "13 Wanted Poster spawns (most on the map)"
+      ],
       "confidence": "official",
-      "updatedAt": "2026-11-11T20:45:00+02:00",
+      "updatedAt": "2026-12-30T11:30:00+02:00",
       "sourceUrl": "https://timesaver.gg/blog/fortnite-treasure-hunters-map"
     },
     {
@@ -151,12 +542,16 @@
       "seasonId": "c7-treasure-hunters",
       "mapArea": "South-west island",
       "description": "Luffy's home town from One Piece, on an island linked to the mainland. Buccaneer Brigand Jones offers a free Heavy Specialist, and Nami gives a free Rift on the beach to the south. games.gg counts 29 chest spawns plus a Rare Chest spawn.",
-      "status": "active",
+      "status": "removed",
       "recommendedTeamSizes": [],
       "bestFor": [],
-      "highlights": ["Heavy Specialist: Buccaneer Brigand Jones", "Free Rift: Nami", "Vault to the north-east"],
+      "highlights": [
+        "Heavy Specialist: Buccaneer Brigand Jones",
+        "Free Rift: Nami",
+        "Vault to the north-east"
+      ],
       "confidence": "official",
-      "updatedAt": "2026-11-05T19:30:00+02:00",
+      "updatedAt": "2026-12-30T11:30:00+02:00",
       "sourceUrl": "https://timesaver.gg/blog/fortnite-treasure-hunters-map",
       "chestCount": 29
     },
@@ -166,13 +561,16 @@
       "seasonId": "c7-treasure-hunters",
       "mapArea": "South coast",
       "description": "Docks on the south coast with two multi-floor ships moored offshore. GameRant counts 30+ chest spawns, most of them on the south side.",
-      "status": "active",
+      "status": "removed",
       "chestCount": 30,
       "recommendedTeamSizes": [],
       "bestFor": [],
-      "highlights": ["30+ chests", "Vault underneath"],
+      "highlights": [
+        "30+ chests",
+        "Vault underneath"
+      ],
       "confidence": "official",
-      "updatedAt": "2026-11-03T17:45:00+02:00",
+      "updatedAt": "2026-12-30T11:30:00+02:00",
       "sourceUrl": "https://timesaver.gg/blog/fortnite-treasure-hunters-map"
     },
     {
@@ -181,12 +579,15 @@
       "seasonId": "c7-treasure-hunters",
       "mapArea": "South-east corner",
       "description": "Two connected islands in the south-east corner. Sanji gives a free Rift here. games.gg counts 29 chest spawns and 4 Rare Chest spawns.",
-      "status": "active",
+      "status": "removed",
       "recommendedTeamSizes": [],
       "bestFor": [],
-      "highlights": ["Free Rift: Sanji", "Vault in the southern cliffs"],
+      "highlights": [
+        "Free Rift: Sanji",
+        "Vault in the southern cliffs"
+      ],
       "confidence": "official",
-      "updatedAt": "2026-11-05T19:30:00+02:00",
+      "updatedAt": "2026-12-30T11:30:00+02:00",
       "sourceUrl": "https://timesaver.gg/blog/fortnite-treasure-hunters-map",
       "chestCount": 29
     }

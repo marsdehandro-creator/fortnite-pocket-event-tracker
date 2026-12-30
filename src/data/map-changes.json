@@ -1,6 +1,46 @@
 {
-  "updatedAt": "2026-11-11T20:45:00+02:00",
+  "updatedAt": "2026-12-30T11:30:00+02:00",
   "items": [
+    {
+      "id": "winterfest-2026-barrier-bay",
+      "date": "2026-12-17T12:47:00+02:00",
+      "seasonId": "infinite-s1",
+      "type": "map-update",
+      "title": "Winterfest snow, Crackshot's Cabin and a Post Malone boss",
+      "description": "v44.10 covers Barrier Bay in snow and gives other POIs a holiday makeover until 8 January 2027 (or the next update). Crackshot's Cabin returns, Post Malone arrives as a boss throwing Boogie Bombs, and the Holiday Battle Bus, Blizzard Grenade and Hailstorm crossbow are added. Storm splits now happen more often.",
+      "confidence": "reported",
+      "sourceUrl": "https://beebom.com/fortnite-winterfest-2026-update-44-10-patch-notes/"
+    },
+    {
+      "id": "barrier-bay-launch",
+      "date": "2026-12-06T02:55:00+02:00",
+      "seasonId": "infinite-s1",
+      "type": "map-update",
+      "title": "Barrier Bay replaces Crossbones Isle",
+      "description": "A new coastal island closed off on its east side by a giant Wall that can't be opened yet. Six Infinity Vaults open only when an Infinite (a player on a win streak) lands in the match, and Vault Keys are gone. In Solos and Duos the storm can split into separate safe zones, each with its own winner.",
+      "confidence": "official",
+      "sourceUrl": "https://timesaver.gg/blog/fortnite-infinite-map"
+    },
+    {
+      "id": "barrier-bay-14-named-locations",
+      "date": "2026-12-06T02:55:00+02:00",
+      "seasonId": "infinite-s1",
+      "type": "added",
+      "title": "14 new named locations",
+      "description": "Signal Summit, Ripe Retreat, Biters Bay, Weeping Waters, Slurp Station, Ruins Reef, Peely's Point, Rifted Relics, Wallside Watch, Flaming Fields, Hungry Heights, Pitcher's Pit, Burdies and Bluebell Bluffs.",
+      "confidence": "official",
+      "sourceUrl": "https://timesaver.gg/blog/fortnite-infinite-map"
+    },
+    {
+      "id": "crossbones-isle-locations-removed",
+      "date": "2026-12-06T02:55:00+02:00",
+      "seasonId": "infinite-s1",
+      "type": "removed",
+      "title": "12 Crossbones Isle locations removed",
+      "description": "Rubber Resort, The Chest, Loot Lagoon, Lil' Uzi's Stronghold, Lantern Landing, Arlong Park, Cursed Cavern, The $.$. Rocky, Windmill Village, Loguetown, Plunder Port and Busy Bay left with the old island.",
+      "confidence": "official",
+      "sourceUrl": "https://timesaver.gg/blog/fortnite-infinite-map"
+    },
     {
       "id": "lil-uzis-stronghold-2026-11-07",
       "date": "2026-11-08T16:00:00+02:00",
